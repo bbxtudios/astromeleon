@@ -1,0 +1,29 @@
+---
+import { withBase } from './url';
+
+interface Props {
+  id: string;
+  data: {
+    link: { label: string; url: string; newTab?: boolean };
+    variant: 'solid' | 'outline' | 'text';
+  };
+}
+const { data } = Astro.props;
+// Los colores salen de las variables de la web; cámbialos aquí si usa otras.
+const VARIANT = {
+  solid:
+    'bg-(--color-primary,#171717) text-(--color-on-primary,#fff) px-6 py-3 hover:brightness-110',
+  outline: 'border border-current px-6 py-3 hover:bg-current/10',
+  text: 'underline underline-offset-4 decoration-1 hover:decoration-2',
+};
+---
+
+<div>
+  <a
+    href={withBase(data.link.url)}
+    target={data.link.newTab ? '_blank' : undefined}
+    rel={data.link.newTab ? 'noopener' : undefined}
+    data-cms-field="link"
+    class:list={['inline-block rounded-md font-medium transition', VARIANT[data.variant]]}
+  >{data.link.label}</a>
+</div>

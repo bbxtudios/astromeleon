@@ -1,0 +1,96 @@
+{
+  "slug": "home",
+  "title": "Inicio",
+  "seo": {
+    "title": "Inicio | Nova Studio Digital",
+    "description": "Convierte cualquier proyecto Astro en una web editable por bloques visuales sin base de datos."
+  },
+  "blocks": [
+    {
+      "_id": "blk_hero_home",
+      "_type": "hero",
+      "_visible": true,
+      "data": {
+        "eyebrow": "Astro 7 + CMS Visual sin Base de Datos",
+        "headline": "La experiencia visual de WordPress con la velocidad pura de Astro",
+        "subheadline": "Edita colores globales, reordena bloques en vivo y publica artículos desde /admin. Todo se guarda como JSON y Markdown limpio en un único commit atómico en GitHub.",
+        "ctaLabel": "Explorar arquitectura",
+        "ctaUrl": "/about",
+        "secondaryCtaLabel": "Leer el blog",
+        "secondaryCtaUrl": "/blog",
+        "image": "/uploads/hero-preview.svg"
+      }
+    },
+    {
+      "_id": "blk_features_home",
+      "_type": "features",
+      "_visible": true,
+      "data": {
+        "badge": "Arquitectura Moderna",
+        "title": "Todo lo que tu cliente necesita, cero servidores que mantener",
+        "subtitle": "Diseñado para ejecutarse tanto en desarrollo local como en Cloudflare Workers, Vercel o Netlify.",
+        "columns": "3",
+        "items": [
+          {
+            "icon": "🧱",
+            "title": "Page Builder por Bloques",
+            "description": "Añade, duplica, oculta o reordena secciones visuales con vista previa instantánea antes de publicar."
+          },
+          {
+            "icon": "⚡",
+            "title": "Commits Atómicos en Git",
+            "description": "Acumula cambios en borrador y publícalos todos juntos en un único commit mediante la Git Trees API."
+          },
+          {
+            "icon": "🔐",
+            "title": "Sin Cuenta de GitHub",
+            "description": "Tu cliente entra en /admin con su email y contraseña. Las sesiones se firman con Web Crypto API."
+          }
+        ]
+      }
+    },
+    {
+      "_id": "blk_pricing_home",
+      "_type": "pricing",
+      "_visible": true,
+      "data": {
+        "title": "Despliegue flexible para cualquier proyecto",
+        "subtitle": "Sin licencias por asiento ni bases de datos externas que encarezcan el hosting.",
+        "plans": [
+          {
+            "name": "Proyecto Personal",
+            "price": "0€",
+            "period": "/mes",
+            "description": "Ideal para portfolios, blogs técnicos y landing pages rápidas.",
+            "featured": false,
+            "featuresList": "100% código abierto en tu repo\nHosting gratuito en Cloudflare o Vercel\nColecciones Markdown/MDX ilimitadas",
+            "ctaLabel": "Ver documentación",
+            "ctaUrl": "/blog/bienvenida"
+          },
+          {
+            "name": "Agencia & Clientes",
+            "price": "0€",
+            "period": "/infraestructura",
+            "description": "Entrega webs administrables a clientes finales sin mantenimiento de plugins ni SQL.",
+            "featured": true,
+            "featuresList": "Acceso /admin con email y contraseña\nConstructor visual con Live Preview\nPublicación atómica en 1 solo build\nCompatible con Cloudflare Workers Edge",
+            "ctaLabel": "Conocer el estudio",
+            "ctaUrl": "/about"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "blk_cta_home",
+      "_type": "cta",
+      "_visible": true,
+      "data": {
+        "headline": "¿Listo para probar el CMS sobre Astro 7?",
+        "description": "Inspecciona cómo esta página se construye íntegramente desde archivos JSON tipados y validados con Zod v4.",
+        "buttonLabel": "Leer guía de bienvenida",
+        "buttonUrl": "/blog/bienvenida",
+        "variant": "gradient"
+      }
+    }
+  ]
+}

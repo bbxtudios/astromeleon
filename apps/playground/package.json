@@ -1,0 +1,25 @@
+{
+  "name": "@astromeleon/playground",
+  "title": "Nova Studio",
+  "description": "Estudio digital: web ya existente con páginas por bloques y blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node ../../scripts/ensure-plugin.mjs && astro build",
+    "preview": "astro preview",
+    "typecheck": "astro sync && astro check"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.0.3",
+    "astro": "7.3.8",
+    "astromeleon": "workspace:*"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

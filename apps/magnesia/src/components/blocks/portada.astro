@@ -1,0 +1,85 @@
+---
+import Wall from '../Wall.astro';
+import { formatDate, getBloques } from '../../lib/bloques';
+import { CIRCUITS, SECTORS, type Sector } from '../../lib/wall';
+
+interface Props {
+  id: string;
+  data: {
+    title: string;
+    text: string;
+    link: { label: string; url: string };
+    sector: Sector;
+    featured: string;
+  };
+}
+const { data } = Astro.props;
+const bloques = getBloques().filter((bloque) => bloque.sector === data.sector);
+const active = bloques.find((bloque) => bloque.slug === data.featured) ?? bloques[0];
+---
+
+<section data-wall data-active={active?.slug} class="overflow-hidden">
+  <div class="wall -mt-20 pt-20 text-white">
+    <div class="mx-auto grid max-w-[1400px] items-center gap-x-6 px-5 pt-12 pb-10 md:px-10 lg:min-h-[min(74svh,720px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-6">
+      <div class="relative z-10">
+        <h1 data-cms-field="title" class="display text-[clamp(2.7rem,6.2vw,5.6rem)]">{data.title}</h1>
+        <p data-cms-field="text" class="mt-6 max-w-[38ch] text-lg leading-relaxed">{data.text}</p>
+        <a href={data.link.url} data-cms-field="link" class="button mt-8">{data.link.label}</a>
+      </div>
+      <div class="max-lg:mt-10">
+        <Wall bloques={bloques} active={active?.slug} label={`Pared del sector ${SECTORS[data.sector]} con ${bloques.length} bloques`} />
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-mat text-white">
+    <div class="mx-auto grid max-w-[1400px] gap-x-10 gap-y-5 px-5 py-7 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+      <div class="grid" aria-live="polite">
+        {
+          bloques.map((bloque) => (
+            <p data-card={bloque.slug} class:list={['col-start-1 row-start-1', bloque.slug !== active?.slug && 'invisible']}>
+              <a href={`/bloques/${bloque.slug}`} class="text-xl font-semibold underline-offset-4 hover:underline">{bloque.name}</a>
+              <span class="block text-white/75">
+                {CIRCUITS[bloque.circuit].grade}. Lo montó {bloque.setter} el {formatDate(bloque.date)}.
+              </span>
+            </p>
+          ))
+        }
+      </div>
+      <div role="group" aria-label="Enciende un bloque de la pared" class="flex flex-wrap gap-2 lg:justify-end">
+        {
+          bloques.map((bloque) => (
+            <button
+              type="button"
+              data-pick={bloque.slug}
+              aria-pressed={bloque.slug === active?.slug ? 'true' : 'false'}
+              class="flex cursor-pointer items-center gap-2.5 rounded-full border-2 border-white/25 py-2 pr-4 pl-2.5 font-medium hover:border-white/60 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-ink"
+            >
+              <span class="size-5 rounded-full border border-white/50" style={{ background: CIRCUITS[bloque.circuit].fill }} />
+              {CIRCUITS[bloque.circuit].label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-pick]');
+    const wall = button?.closest<HTMLElement>('[data-wall]');
+    const slug = button?.dataset.pick;
+    if (!wall || !slug) return;
+    wall.dataset.active = slug;
+    for (const problem of wall.querySelectorAll<SVGGElement>('[data-problem]')) {
+      problem.toggleAttribute('data-on', problem.dataset.problem === slug);
+    }
+    for (const card of wall.querySelectorAll<HTMLElement>('[data-card]')) {
+      card.classList.toggle('invisible', card.dataset.card !== slug);
+    }
+    for (const other of wall.querySelectorAll<HTMLElement>('[data-pick]')) {
+      other.setAttribute('aria-pressed', String(other === button));
+    }
+  });
+</script>

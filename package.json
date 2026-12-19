@@ -1,0 +1,21 @@
+{
+  "name": "astromeleon-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter astromeleon build && pnpm --filter \"./apps/*\" build",
+    "dev": "pnpm --filter astromeleon build && pnpm --filter @astromeleon/playground dev",
+    "typecheck": "pnpm --filter astromeleon typecheck && pnpm --filter \"./apps/*\" typecheck",
+    "clean": "pnpm -r exec rm -rf dist .astro",
+    "demo": "node scripts/demos.mjs",
+    "test": "pnpm --filter astromeleon test"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

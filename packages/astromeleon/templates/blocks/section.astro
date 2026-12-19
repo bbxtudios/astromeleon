@@ -1,0 +1,22 @@
+---
+import Blocks from '../Blocks.astro';
+import type { ComponentProps } from 'astro/types';
+
+interface Props {
+  id: string;
+  data: {
+    content: ComponentProps<typeof Blocks>['blocks'];
+    width: 'narrow' | 'normal' | 'full';
+    space: 'none' | 'small' | 'normal' | 'large';
+  };
+}
+const { id, data } = Astro.props;
+const WIDTH = { narrow: 'max-w-3xl px-6', normal: 'max-w-6xl px-6', full: '' };
+const SPACE = { none: '', small: 'py-8', normal: 'py-16 md:py-20', large: 'py-24 md:py-36' };
+---
+
+<section class={SPACE[data.space]}>
+  <div class:list={['mx-auto', WIDTH[data.width]]}>
+    <Blocks blocks={data.content} container={`${id}:content`} class="flex flex-col gap-6" />
+  </div>
+</section>

@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Wall from '../../components/Wall.astro';
+import { formatDate, getBloques, type Bloque } from '../../lib/bloques';
+import { CIRCUITS, SECTORS } from '../../lib/wall';
+
+export function getStaticPaths() {
+  return getBloques().map((bloque) => ({ params: { slug: bloque.slug }, props: { bloque } }));
+}
+interface Props {
+  bloque: Bloque;
+}
+const { bloque } = Astro.props;
+const circuit = CIRCUITS[bloque.circuit];
+---
+
+<Layout title={bloque.name} description={bloque.notes}>
+  <div class="wall -mt-20 pt-20">
+    <div class="mx-auto max-w-5xl px-5 pt-8 pb-14 md:px-10">
+      <Wall bloques={[bloque]} active={bloque.slug} label={`Presas de ${bloque.name}`} />
+    </div>
+  </div>
+  <div class="mx-auto grid max-w-5xl gap-x-16 gap-y-8 px-5 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:px-10 md:py-24">
+    <div>
+      <h1 data-cms-field="name" class="display text-4xl md:text-6xl">{bloque.name}</h1>
+      <p data-cms-field="notes" class="mt-6 max-w-[50ch] text-lg">{bloque.notes}</p>
+      <a href="/bloques" class="mt-8 inline-block font-semibold underline underline-offset-4">Ver toda la pared</a>
+    </div>
+    <dl>
+      {
+        [
+          ['Circuito', `${circuit.label}, ${circuit.grade}`],
+          ['Sector', SECTORS[bloque.sector]],
+          ['Lo montó', bloque.setter],
+          ['Desde', formatDate(bloque.date)],
+        ].map(([term, value]) => (
+          <div class="flex justify-between gap-6 border-t-2 border-ink/12 py-3">
+            <dt class="text-ink/70">{term}</dt>
+            <dd class="font-semibold">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Layout>

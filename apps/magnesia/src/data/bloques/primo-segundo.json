@@ -1,0 +1,42 @@
+{
+  "name": "Primo segundo",
+  "holds": [
+    {
+      "x": 910,
+      "y": 573,
+      "shape": "jug",
+      "turn": -10,
+      "role": "start"
+    },
+    {
+      "x": 935,
+      "y": 446,
+      "shape": "jug",
+      "turn": 20
+    },
+    {
+      "x": 787,
+      "y": 640,
+      "shape": "foot",
+      "turn": 20
+    },
+    {
+      "x": 737,
+      "y": 640,
+      "shape": "foot",
+      "turn": 20
+    },
+    {
+      "x": 725,
+      "y": 485,
+      "shape": "foot",
+      "turn": 0
+    }
+  ],
+  "circuit": "naranja",
+  "sector": "desplome",
+  "setter": "Iván",
+  "date": "2026-12-09",
+  "notes": "El lance parece largo, pero con el pie alto se hace en estático.",
+  "active": true
+}

@@ -1,0 +1,87 @@
+---
+
+export interface Props {
+  blockId: string;
+  data: {
+    eyebrow?: string;
+    headline: string;
+    subheadline: string;
+    ctaLabel: string;
+    ctaUrl: string;
+    secondaryCtaLabel?: string;
+    secondaryCtaUrl?: string;
+    image?: string;
+  };
+}
+
+const { blockId, data } = Astro.props;
+const hasImage = Boolean(data.image && data.image.trim().length > 0);
+---
+
+<section
+  data-cms-block={blockId}
+  class="relative overflow-hidden py-20 sm:py-28 border-b border-slate-800/70"
+>
+  <div class="mx-auto max-w-6xl px-6">
+    <div class:list={['grid items-center gap-12', hasImage ? 'lg:grid-cols-12' : 'max-w-3xl mx-auto text-center']}>
+      <div class:list={[hasImage ? 'lg:col-span-7' : '']}>
+        {data.eyebrow && (
+          <span
+            data-cms-field="eyebrow"
+            class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-sky-300 mb-6"
+          >
+            {data.eyebrow}
+          </span>
+        )}
+
+        <h1
+          data-cms-field="headline"
+          class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight"
+        >
+          {data.headline}
+        </h1>
+
+        <p
+          data-cms-field="subheadline"
+          class="mt-6 text-lg leading-relaxed text-slate-300 max-w-2xl"
+        >
+          {data.subheadline}
+        </p>
+
+        <div class:list={['mt-9 flex flex-wrap items-center gap-4', !hasImage && 'justify-center']}>
+          <a
+            href={data.ctaUrl}
+            data-cms-field="ctaLabel"
+            style="background-color: var(--color-primary);"
+            class="inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:brightness-110"
+          >
+            {data.ctaLabel}
+          </a>
+
+          {data.secondaryCtaLabel && data.secondaryCtaUrl && (
+            <a
+              href={data.secondaryCtaUrl}
+              data-cms-field="secondaryCtaLabel"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+            >
+              {data.secondaryCtaLabel}
+            </a>
+          )}
+        </div>
+      </div>
+
+      {hasImage && (
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-3 shadow-2xl">
+            <img
+              src={data.image}
+              alt={data.headline}
+              data-cms-field="image"
+              class="w-full rounded-xl object-cover"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

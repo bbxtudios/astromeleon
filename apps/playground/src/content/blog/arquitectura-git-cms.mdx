@@ -1,0 +1,21 @@
+---
+title: Por qué los Commits Atómicos cambian las reglas del juego
+excerpt: Cómo agrupar múltiples ediciones de texto, bloques e imágenes en un único despliegue usando la Git Trees API.
+publishedAt: "2026-12-18"
+author: Laura Méndez
+category: rendimiento
+coverImage: /uploads/hero-preview.svg
+featured: false
+---
+
+## El problema clásico de los CMS basados en Git
+
+Muchos editores Git tradicionales hacen una llamada `PUT /contents/{path}` por cada archivo modificado. Si un usuario cambia el logotipo, sube tres fotos y actualiza la portada, dispara **cinco despliegues consecutivos** en Cloudflare Pages o Vercel.
+
+### La solución en Astromeleon
+
+1. Todas las modificaciones se acumulan primero en una cola local de borradores persistida en el navegador.
+2. El editor disfruta de **Live Preview instantáneo** en menos de 50 ms sin tocar el servidor.
+3. Al pulsar **Publicar cambios**, el adaptador construye un nuevo árbol Git con todos los blobs de texto y binarios en **un solo commit atómico**.
+
+Así ahorras minutos de build, evitas estados intermedios rotos y mantienes un historial de Git impecable.

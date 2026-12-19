@@ -1,0 +1,9 @@
+---
+import Blocks from '../components/Blocks.astro';
+import Layout from '../layouts/Layout.astro';
+import page from '../data/home.json';
+---
+
+<Layout title={page.seo.title || page.title} description={page.seo.description}>
+  <Blocks blocks={page.blocks} container="home" />
+</Layout>

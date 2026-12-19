@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@fontsource/dela-gothic-one/latin-400.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+
+@theme {
+  --font-display: "Dela Gothic One", "Arial Black", sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --color-wall: #2f55c8;
+  --color-seam: #2444a6;
+  --color-mat: #141a3a;
+  --color-mat-soft: #232b55;
+  --color-chalk: #f2f4fa;
+  --color-ink: #141a3a;
+  --color-magnesia: #ffc81f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-magnesia);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-magnesia);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  /* Paneles de contrachapado pintado, con sus tuercas cada 20 cm. */
+  .wall {
+    background-color: var(--color-wall);
+    background-image:
+      linear-gradient(var(--color-seam) 2px, transparent 2px),
+      linear-gradient(90deg, var(--color-seam) 2px, transparent 2px),
+      radial-gradient(circle, var(--color-seam) 2.6px, transparent 3.2px);
+    background-size: 288px 288px, 288px 288px, 48px 48px;
+    background-position: 0 0, 0 0, 0 0;
+  }
+  .wall-dark {
+    --color-wall: #3c4468;
+    --color-seam: #2f3657;
+  }
+
+  .button {
+    display: inline-block;
+    border-radius: 999px;
+    background: var(--color-magnesia);
+    color: var(--color-ink);
+    padding: 0.8rem 1.6rem;
+    font-weight: 650;
+    transition: transform 0.15s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+  }
+  .button:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Al elegir un bloque, el resto de la pared se apaga y sus presas aparecen de abajo arriba. */
+.problem {
+  transition: opacity 0.35s ease;
+}
+[data-active] .problem {
+  opacity: 0.22;
+}
+[data-active] .problem[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .problem[data-on] .hold {
+    animation: grab 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+    animation-delay: calc(var(--step) * 70ms);
+  }
+}
+@keyframes grab {
+  from {
+    scale: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,54 @@
+---
+// Punto de entrada de la vista previa. El trabajo previo lo hace `preview-middleware.ts`.
+import pages from 'virtual:astromeleon/pages';
+
+export const prerender = false;
+
+const match = (Astro.locals as Record<string, any>).astromeleonRender as
+  | { file: string; params: Record<string, string | undefined> }
+  | undefined;
+const load = match && pages[match.file];
+if (!match || !load) {
+  return new Response(null, { status: 404 });
+}
+
+const page = await load();
+let props: Record<string, unknown> = {};
+
+// Con el nombre entero, Astro creería que es esta página la que declara la función y avisaría.
+const listPaths = page['getStatic' + 'Paths'];
+
+if (typeof listPaths === 'function') {
+  const paginate = (data: unknown[], options: Record<string, any> = {}) => {
+    const size = options.pageSize ?? 10;
+    const lastPage = Math.max(1, Math.ceil(data.length / size));
+    return Array.from({ length: lastPage }, (_, index) => ({
+      params: { ...options.params, page: index === 0 ? undefined : String(index + 1) },
+      props: {
+        ...options.props,
+        page: {
+          data: data.slice(index * size, (index + 1) * size),
+          start: index * size,
+          end: Math.min((index + 1) * size, data.length) - 1,
+          size,
+          total: data.length,
+          currentPage: index + 1,
+          lastPage,
+          url: { current: Astro.url.pathname, prev: undefined, next: undefined },
+        },
+      },
+    }));
+  };
+  const paths = (await listPaths({ paginate, routePattern: '' })).flat(Infinity);
+  const entry = paths.find((path: { params: Record<string, unknown> }) =>
+    Object.entries(match.params).every(
+      ([name, value]) => String(path.params[name] ?? '') === (value ?? '')
+    )
+  );
+  props = entry?.props ?? {};
+}
+
+const Page = page.default;
+---
+
+<Page {...props} />

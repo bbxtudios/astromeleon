@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "label": "Inicio",
+      "url": "/"
+    },
+    {
+      "label": "Sobre Nosotros",
+      "url": "/about"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog"
+    }
+  ],
+  "cta": {
+    "label": "Abrir Panel /admin",
+    "url": "/admin",
+    "newTab": false
+  }
+}

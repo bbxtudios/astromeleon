@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Wall from '../../components/Wall.astro';
+import { formatDate, getBloques } from '../../lib/bloques';
+import { CIRCUITS, SECTORS, type Sector } from '../../lib/wall';
+
+const bloques = getBloques();
+const sectors = (Object.keys(SECTORS) as Sector[])
+  .map((id) => ({ id, label: SECTORS[id], items: bloques.filter((bloque) => bloque.sector === id) }))
+  .filter((sector) => sector.items.length > 0);
+---
+
+<Layout title="Bloques de la pared" description="Todos los bloques montados ahora mismo, por sector.">
+  <div class="mx-auto max-w-[1400px] px-5 pt-16 md:px-10 md:pt-24">
+    <h1 class="display text-4xl md:text-6xl">Ahora mismo en la pared</h1>
+  </div>
+  {
+    sectors.map((sector) => (
+      <section class="mx-auto mt-16 grid max-w-[1400px] gap-x-12 gap-y-8 px-5 md:px-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div class="wall self-start p-4 md:p-8">
+          <Wall bloques={sector.items} label={`Pared del sector ${sector.label}`} />
+        </div>
+        <div>
+          <h2 class="text-3xl font-semibold">{sector.label}</h2>
+          <ul class="mt-5">
+            {sector.items.map((bloque) => (
+              <li class="border-t-2 border-ink/12">
+                <a href={`/bloques/${bloque.slug}`} class="group flex items-center gap-4 py-3.5">
+                  <span class="size-6 flex-none rounded-full border border-black/20" style={{ background: CIRCUITS[bloque.circuit].fill }} />
+                  <span class="mr-auto">
+                    <span class="block font-semibold group-hover:underline">{bloque.name}</span>
+                    <span class="text-ink/70">{bloque.setter}, {formatDate(bloque.date)}</span>
+                  </span>
+                  <span class="tabular-nums">{CIRCUITS[bloque.circuit].grade}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+  <div class="h-24 md:h-36"></div>
+</Layout>

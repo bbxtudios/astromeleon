@@ -1,0 +1,122 @@
+---
+import '../styles/global.css';
+import navigation from '../data/cms/globals/navigation.json';
+import settings from '../data/cms/globals/settings.json';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const cssVars = {
+  '--color-primary': settings.primaryColor,
+  '--color-accent': settings.accentColor,
+  '--color-bg': settings.backgroundColor,
+};
+
+const pageTitle = Astro.props.title ?? settings.seo.defaultTitle;
+const pageDescription = Astro.props.description ?? settings.seo.defaultDescription;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es" style={cssVars}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" type="image/svg+xml" href={settings.logo} />
+  </head>
+  <body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="/" class="flex items-center gap-3 group">
+          <img
+            src={settings.logo}
+            alt={settings.siteName}
+            data-cms-global="settings.logo"
+            class="h-9 w-9 rounded-lg object-contain"
+          />
+          <div>
+            <span
+              data-cms-global="settings.siteName"
+              class="block text-base font-bold tracking-tight text-white group-hover:text-sky-300 transition"
+            >
+              {settings.siteName}
+            </span>
+            {settings.tagline && (
+              <span
+                data-cms-global="settings.tagline"
+                class="hidden sm:block text-xs text-slate-400"
+              >
+                {settings.tagline}
+              </span>
+            )}
+          </div>
+        </a>
+
+        <nav class="flex items-center gap-6">
+          <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+            {navigation.items.map((item, idx) => {
+              const isActive =
+                item.url === '/'
+                  ? currentPath === '/'
+                  : currentPath === item.url || currentPath.startsWith(`${item.url}/`);
+              return (
+                <li>
+                  <a
+                    href={item.url}
+                    data-cms-global={`navigation.items.${idx}.label`}
+                    class:list={[
+                      'transition hover:text-white',
+                      isActive ? 'text-white font-semibold' : 'text-slate-400',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <a
+            href={navigation.cta.url}
+            target={navigation.cta.newTab ? '_blank' : undefined}
+            rel={navigation.cta.newTab ? 'noopener noreferrer' : undefined}
+            data-cms-global="navigation.cta"
+            style="background-color: var(--color-primary);"
+            class="inline-flex items-center rounded-lg px-4 py-2 text-xs font-bold text-slate-950 transition hover:brightness-110"
+          >
+            {navigation.cta.label}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-10 mt-12">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
+        <p data-cms-global="settings.footerText" class="text-sm text-slate-400">
+          {settings.footerText}
+        </p>
+
+        <div class="flex items-center gap-5 text-sm text-slate-400">
+          {settings.socialLinks.map((social) => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition hover:text-white"
+            >
+              {social.platform}
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

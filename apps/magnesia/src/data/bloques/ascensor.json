@@ -1,0 +1,73 @@
+{
+  "name": "Ascensor",
+  "holds": [
+    {
+      "x": 860,
+      "y": 560,
+      "shape": "jug",
+      "turn": -10,
+      "role": "start"
+    },
+    {
+      "x": 928,
+      "y": 475,
+      "shape": "jug",
+      "turn": -25
+    },
+    {
+      "x": 795,
+      "y": 402,
+      "shape": "pinch",
+      "turn": 20
+    },
+    {
+      "x": 917,
+      "y": 322,
+      "shape": "sloper",
+      "turn": 0
+    },
+    {
+      "x": 899,
+      "y": 173,
+      "shape": "sloper",
+      "turn": 20
+    },
+    {
+      "x": 817,
+      "y": 70,
+      "shape": "pinch",
+      "turn": 0
+    },
+    {
+      "x": 818,
+      "y": 258,
+      "shape": "jug",
+      "turn": -25,
+      "role": "top"
+    },
+    {
+      "x": 790,
+      "y": 640,
+      "shape": "foot",
+      "turn": 20
+    },
+    {
+      "x": 935,
+      "y": 635,
+      "shape": "foot",
+      "turn": 0
+    },
+    {
+      "x": 877,
+      "y": 417,
+      "shape": "foot",
+      "turn": 20
+    }
+  ],
+  "circuit": "naranja",
+  "sector": "placa",
+  "setter": "Iván",
+  "date": "2026-11-24",
+  "notes": "Recto hacia arriba, sin manos en los dos primeros pasos.",
+  "active": true
+}

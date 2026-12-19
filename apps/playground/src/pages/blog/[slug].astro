@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} | Nova Studio Digital`} description={post.data.excerpt}>
+  <article class="py-16 sm:py-24">
+    <div class="mx-auto max-w-3xl px-6">
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-white transition mb-8"
+      >
+        ← Volver al blog
+      </a>
+
+      <header class="border-b border-slate-800 pb-8">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 mb-4">
+          <span class="rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-0.5 font-semibold uppercase tracking-wide text-sky-300">
+            {post.data.category}
+          </span>
+          <time datetime={post.data.publishedAt}>{post.data.publishedAt}</time>
+          <span>·</span>
+          <span>Por {post.data.author}</span>
+        </div>
+
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+          {post.data.title}
+        </h1>
+
+        <p class="mt-4 text-lg text-slate-300 leading-relaxed">
+          {post.data.excerpt}
+        </p>
+      </header>
+
+      {post.data.coverImage && (
+        <div class="my-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 p-2">
+          <img
+            src={post.data.coverImage}
+            alt={post.data.title}
+            class="w-full rounded-xl object-cover"
+          />
+        </div>
+      )}
+
+      <div class="cms-prose mt-10" data-cms-body>
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

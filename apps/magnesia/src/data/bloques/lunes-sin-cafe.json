@@ -1,0 +1,73 @@
+{
+  "name": "Lunes sin café",
+  "holds": [
+    {
+      "x": 560,
+      "y": 560,
+      "shape": "jug",
+      "turn": -25,
+      "role": "start"
+    },
+    {
+      "x": 624,
+      "y": 474,
+      "shape": "jug",
+      "turn": 10
+    },
+    {
+      "x": 700,
+      "y": 394,
+      "shape": "jug",
+      "turn": 10
+    },
+    {
+      "x": 738,
+      "y": 262,
+      "shape": "jug",
+      "turn": -25
+    },
+    {
+      "x": 337,
+      "y": 265,
+      "shape": "jug",
+      "turn": 10
+    },
+    {
+      "x": 379,
+      "y": 94,
+      "shape": "pinch",
+      "turn": 20
+    },
+    {
+      "x": 125,
+      "y": 113,
+      "shape": "jug",
+      "turn": 10,
+      "role": "top"
+    },
+    {
+      "x": 490,
+      "y": 640,
+      "shape": "foot",
+      "turn": 20
+    },
+    {
+      "x": 635,
+      "y": 635,
+      "shape": "foot",
+      "turn": 0
+    },
+    {
+      "x": 554,
+      "y": 449,
+      "shape": "foot",
+      "turn": 20
+    }
+  ],
+  "circuit": "verde",
+  "sector": "desplome",
+  "setter": "Nerea",
+  "date": "2026-12-09",
+  "notes": "Cruza en la tercera presa: si llegas con la otra mano, te quedas sin salida.",
+  "active": true
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Telaraña",
+  "holds": [
+    {
+      "x": 760,
+      "y": 560,
+      "shape": "pinch",
+      "turn": 10,
+      "role": "start"
+    },
+    {
+      "x": 842,
+      "y": 492,
+      "shape": "crimp",
+      "turn": 0
+    },
+    {
+      "x": 824,
+      "y": 380,
+      "shape": "sloper",
+      "turn": -25
+    },
+    {
+      "x": 935,
+      "y": 316,
+      "shape": "sloper",
+      "turn": -10
+    },
+    {
+      "x": 853,
+      "y": 210,
+      "shape": "sloper",
+      "turn": -25
+    },
+    {
+      "x": 935,
+      "y": 130,
+      "shape": "crimp",
+      "turn": -25
+    },
+    {
+      "x": 748,
+      "y": 150,
+      "shape": "pinch",
+      "turn": 10
+    },
+    {
+      "x": 843,
+      "y": 76,
+      "shape": "crimp",
+      "turn": -10,
+      "role": "top"
+    },
+    {
+      "x": 690,
+      "y": 640,
+      "shape": "foot",
+      "turn": 0
+    },
+    {
+      "x": 835,
+      "y": 635,
+      "shape": "foot",
+      "turn": 40
+    },
+    {
+      "x": 768,
+      "y": 448,
+      "shape": "foot",
+      "turn": 0
+    }
+  ],
+  "circuit": "negro",
+  "sector": "desplome",
+  "setter": "Samir",
+  "date": "2026-12-09",
+  "notes": "Compresión de principio a fin. Todavía no lo ha encadenado nadie del equipo.",
+  "active": true
+}

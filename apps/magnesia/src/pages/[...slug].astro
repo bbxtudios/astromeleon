@@ -1,0 +1,33 @@
+---
+/**
+ * Páginas creadas desde el panel: un archivo JSON por página en `src/data/pages`.
+ * Sigue funcionando igual aunque desinstales `astromeleon`.
+ */
+import Blocks from '../components/Blocks.astro';
+import Layout from '../layouts/Layout.astro';
+
+interface Page {
+  slug: string;
+  title: string;
+  seo?: { title?: string; description?: string; ogImage?: string };
+  published?: boolean;
+  blocks: Array<{ _id: string; _type: string; _visible?: boolean; data: object }>;
+}
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<{ default: Page }>('/src/data/pages/*.json', { eager: true });
+  return Object.values(pages)
+    .map((module) => module.default)
+    .filter((page) => page.published !== false)
+    .map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+---
+
+<Layout title={page.seo?.title || page.title} description={page.seo?.description}>
+  <Blocks blocks={page.blocks} container={page.slug} />
+</Layout>

@@ -1,0 +1,47 @@
+{
+  "name": "Magnesia",
+  "description": "Sala de bloque con tres sectores que se renuevan cada seis semanas. Cursos, entrada suelta y cuota mensual.",
+  "address": "Polígono La Vega, nave 7",
+  "phone": "960 000 214",
+  "email": "hola@magnesia.example",
+  "hours": [
+    {
+      "days": "Lunes a viernes",
+      "time": "9:00 a 23:00"
+    },
+    {
+      "days": "Sábados",
+      "time": "10:00 a 21:00"
+    },
+    {
+      "days": "Domingos y festivos",
+      "time": "10:00 a 15:00"
+    }
+  ],
+  "menu": [
+    {
+      "link": {
+        "label": "La pared",
+        "url": "/bloques"
+      }
+    },
+    {
+      "link": {
+        "label": "Tarifas",
+        "url": "/#tarifas"
+      }
+    },
+    {
+      "link": {
+        "label": "Cursos",
+        "url": "/#cursos"
+      }
+    },
+    {
+      "link": {
+        "label": "Primer día",
+        "url": "/primer-dia"
+      }
+    }
+  ]
+}

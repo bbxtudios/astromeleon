@@ -1,0 +1,54 @@
+---
+import { getBloques } from '../../lib/bloques';
+import { CIRCUITS, SHAPES, type Circuit } from '../../lib/wall';
+
+interface Props {
+  id: string;
+  data: { title: string; text: string; levels: Array<{ circuit: Circuit; who: string }> };
+}
+const { data } = Astro.props;
+const bloques = getBloques();
+const total = (circuit: Circuit) => bloques.filter((bloque) => bloque.circuit === circuit).length;
+---
+
+<section class="mx-auto max-w-[1400px] px-5 pt-24 md:px-10 md:pt-36">
+  <div class="max-w-3xl">
+    <h2 data-cms-field="title" class="display text-4xl md:text-6xl">{data.title}</h2>
+    <p data-cms-field="text" class="mt-6 max-w-[60ch] text-lg">{data.text}</p>
+  </div>
+  <ol class="mt-14 flex flex-col lg:mt-4 lg:flex-row lg:items-end">
+    {
+      data.levels.map((level, index) => {
+        const circuit = CIRCUITS[level.circuit];
+        const count = total(level.circuit);
+        return (
+          <li class="lg:flex-1" style={{ '--rise': `${9 + index * 3.6}rem`, '--run': `${46 + index * 10.8}%` }}>
+            <svg viewBox="-64 -56 128 112" aria-hidden="true" class="relative z-10 ml-6 hidden h-16 translate-y-3 lg:block">
+              <path d={SHAPES.jug.outline} fill={circuit.fill} stroke="#141a3a" stroke-opacity={level.circuit === 'blanco' ? 0.25 : 0} stroke-width="2" />
+              <path d={SHAPES.jug.edge} fill="none" stroke={circuit.shade} stroke-width="4" stroke-linecap="round" />
+              <circle cy="10" r="5" fill={circuit.shade} />
+            </svg>
+            <div
+              class:list={[
+                'flex min-h-28 w-(--run) min-w-56 flex-col justify-between gap-3 p-5 lg:h-(--rise) lg:w-full lg:min-w-0',
+                level.circuit === 'negro' ? 'text-white' : 'text-ink',
+              ]}
+              style={{ background: circuit.fill }}
+            >
+              <p>
+                <strong class="block text-xl leading-tight font-semibold">{circuit.label}</strong>
+                <span class="tabular-nums">{circuit.grade}</span>
+              </p>
+              <p class="text-[0.95rem] leading-snug">
+                <span data-cms-field={`levels.${index}.who`}>{level.who}</span>
+              </p>
+            </div>
+            <p class="py-3 pl-5 text-[0.95rem] tabular-nums lg:border-t-4 lg:border-mat">
+              {count === 0 ? 'En el taller' : count === 1 ? '1 bloque' : `${count} bloques`}
+            </p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

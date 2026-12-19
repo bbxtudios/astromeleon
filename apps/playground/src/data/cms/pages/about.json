@@ -1,0 +1,70 @@
+{
+  "slug": "about",
+  "title": "Sobre Nosotros",
+  "seo": {
+    "title": "Sobre Nosotros | Nova Studio Digital",
+    "description": "Conoce la filosofía detrás de Astromeleon y las webs estáticas administrables."
+  },
+  "blocks": [
+    {
+      "_id": "blk_hero_about",
+      "_type": "hero",
+      "_visible": true,
+      "data": {
+        "eyebrow": "Nuestra Filosofía",
+        "headline": "Construimos herramientas web que no caducan ni se rompen solas",
+        "subheadline": "Separar la velocidad estática de Astro de la complejidad de una base de datos elimina el 95% de los vectores de ataque y costes operativos.",
+        "ctaLabel": "Volver al inicio",
+        "ctaUrl": "/",
+        "secondaryCtaLabel": "Artículos técnicos",
+        "secondaryCtaUrl": "/blog",
+        "image": ""
+      }
+    },
+    {
+      "_id": "blk_features_about",
+      "_type": "features",
+      "_visible": true,
+      "data": {
+        "badge": "Principios Técnicos",
+        "title": "Ingeniería pensada para durar años",
+        "subtitle": "Tus contenidos nunca quedan atrapados en un formato propietario.",
+        "columns": "2",
+        "items": [
+          {
+            "icon": "📄",
+            "title": "Datos legibles por humanos",
+            "description": "Cada página es un JSON limpio y cada artículo es un archivo MDX versionado con historial completo en Git."
+          },
+          {
+            "icon": "🌍",
+            "title": "Estándares Web Universales",
+            "description": "El backend usa fetch y Web Crypto API nativos para correr en cualquier runtime Edge moderno."
+          },
+          {
+            "icon": "🛡️",
+            "title": "Esquemas Validados con Zod v4",
+            "description": "Ningún cambio corrupto llega al repositorio: tanto el SDK como la API validan cada campo."
+          },
+          {
+            "icon": "🎨",
+            "title": "Variables CSS Reactivas",
+            "description": "Los colores globales alimentan propiedades CSS nativas para actualizar el diseño en tiempo real."
+          }
+        ]
+      }
+    },
+    {
+      "_id": "blk_cta_about",
+      "_type": "cta",
+      "_visible": true,
+      "data": {
+        "headline": "Explora las entradas de nuestra colección Blog",
+        "description": "Lee cómo funcionan los esquemas tipados y los commits atómicos por dentro.",
+        "buttonLabel": "Ir al Blog",
+        "buttonUrl": "/blog",
+        "variant": "subtle"
+      }
+    }
+  ]
+}

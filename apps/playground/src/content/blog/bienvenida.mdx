@@ -1,0 +1,32 @@
+---
+title: Bienvenida a Astromeleon sobre Astro 7
+excerpt: Descubre cómo convertir cualquier proyecto Astro en un sitio visualmente administrable usando Git como única fuente de verdad.
+publishedAt: "2026-12-19"
+author: Equipo Nova
+category: arquitectura
+coverImage: /uploads/hero-preview.svg
+featured: true
+---
+
+## Un CMS visual sin base de datos
+
+Durante años, entregar una web editable a un cliente significaba elegir entre dos extremos incómodos: mantener un servidor con base de datos SQL y actualizaciones constantes, o pagar suscripciones mensuales en un Headless CMS externo donde los datos viven fuera de tu repositorio.
+
+**Astromeleon** resuelve esa dicotomía guardando cada ajuste global, cada página por bloques y cada artículo directamente en tu repositorio de GitHub:
+
+- **Globals en JSON:** Colores de marca, logotipo, navegación y SEO por defecto.
+- **Páginas por bloques:** Secciones modulares (`hero`, `features`, `pricing`, `cta`) reordenables y tipadas.
+- **Colecciones Markdown/MDX:** Artículos limpios con frontmatter validado mediante `Zod v4`.
+
+> Tu cliente edita desde `/admin` con un correo y contraseña sencillos, sin necesitar cuenta de GitHub ni conocer qué es un commit.
+
+### Cómo lee la web su contenido
+
+```ts
+import settings from '../data/cms/globals/settings.json';
+import home from '../data/cms/pages/home.json';
+```
+
+Son archivos normales de Astro: si algún día quitas el panel, la web sigue igual.
+
+Todo se compila a HTML estático ultrarrápido con **Astro 7** y **Tailwind CSS v4**.

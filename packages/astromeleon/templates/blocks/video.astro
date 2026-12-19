@@ -1,0 +1,31 @@
+---
+import { withBase } from './url';
+
+interface Props {
+  id: string;
+  data: { url: string; title: string };
+}
+const { data } = Astro.props;
+const youtube = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(data.url)?.[1];
+const vimeo = /vimeo\.com\/(?:video\/)?(\d+)/.exec(data.url)?.[1];
+const embed = youtube
+  ? `https://www.youtube-nocookie.com/embed/${youtube}`
+  : vimeo
+    ? `https://player.vimeo.com/video/${vimeo}?dnt=1`
+    : null;
+const isFile = /^(\/|https:\/\/).+\.(mp4|webm)$/i.test(data.url);
+---
+
+{
+  embed && (
+    <iframe
+      src={embed}
+      title={data.title || 'Vídeo'}
+      loading="lazy"
+      allow="fullscreen; picture-in-picture"
+      allowfullscreen
+      class="aspect-video w-full border-0"
+    />
+  )
+}
+{isFile && <video src={withBase(data.url)} controls preload="metadata" aria-label={data.title} class="aspect-video w-full" />}

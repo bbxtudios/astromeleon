@@ -1,0 +1,348 @@
+# astromeleon
+
+> Panel visual estilo WordPress para cualquier web Astro (5, 6 o 7). Sin base de datos: el contenido
+> vive en JSON y Markdown dentro del repositorio. Esta guía es para agentes de IA que construyen o
+> adaptan la web de un cliente; el cliente la edita después en `/admin`.
+
+## Reglas
+
+1. La web no depende del plugin. Ningún archivo fuera de `src/cms/` importa `astromeleon` ni nada de
+   `src/cms/`. Si se desinstala, la web compila y se ve igual.
+2. Todo lo que el cliente deba poder cambiar vive en un JSON o Markdown, nunca escrito en un `.astro`.
+3. No modifiques el paquete. Lo que falte se crea en `src/cms/`: bloques, campos, editores, pantallas.
+4. Diseña primero la web, sin limitarte. El panel se adapta al diseño, no al revés.
+5. Al terminar: `npx astromeleon check` sin errores y `npx astro build`.
+
+## Instalación
+
+El paquete está publicado en npm: https://www.npmjs.com/package/astromeleon
+Documentación para personas: https://docs.bbxtudios.com/astromeleon/
+
+```
+npm install astromeleon          o pnpm add / yarn add, según el proyecto
+npx astromeleon init [--pages]   después de instalarlo, no antes
+```
+
+Requiere un proyecto Astro 5, 6 o 7 (probado a fondo con Astro 7). Los bloques básicos necesitan
+Tailwind (`npx astro add tailwind`); el panel no. Esta guía queda en `node_modules/astromeleon/llms.txt`
+y corresponde a la versión instalada.
+
+## Reparto de archivos
+
+```
+astro.config.mjs              integrations: [astromeleon()]
+src/data/**.json              contenido (lo importa la web, lo escribe el panel)
+src/components/Blocks.astro   pinta listas de bloques (de la web, se puede modificar)
+src/components/blocks/x.astro pinta el bloque "x"
+src/cms/                      solo lo lee el plugin:
+  cms.config.ts               qué se puede editar y aspecto del panel
+  blocks/<tipo>.cms.ts        campos de un bloque            → defineBlock
+  widgets/<id>.ts             editor propio para un campo    → defineWidget
+  panels/<id>.ts              pantalla propia del panel      → definePanel
+  extensions/<id>.cms.ts      paquete reutilizable de config → defineExtension
+  admin.css                   estilos extra del panel
+```
+
+Los archivos de `src/cms/` se detectan por su nombre; no hay que registrarlos. Los que empiezan por
+`_` se ignoran. Comparte constantes (colores, medidas, dibujos) desde `src/lib/` e impórtalas tanto
+en la web como en `src/cms/`.
+
+## Comandos
+
+```
+npx astromeleon init [--pages]   config, integración, AGENTS.md y .env.example. Con --pages, además
+                                bloques básicos, layout y creación de páginas. No pisa nada.
+npx astromeleon add <bloque...>  copia bloques básicos: section columns heading text button image
+                                gallery accordion video quote separator, o "all"
+npx astromeleon scan             resume una web existente: páginas, textos fijos, JSON, colecciones
+npx astromeleon check            valida config, contenido y que la web no dependa del plugin
+npx astromeleon hash             genera contraseña cifrada y secreto de sesión para producción
+npx astromeleon config <archivo> config completa en JSON; solo para el Worker de webs sin servidor
+```
+
+## Caso A: web nueva
+
+1. Crea el proyecto Astro con Tailwind, instala `astromeleon` y ejecuta `npx astromeleon init --pages`.
+2. Diseña la web. Cada sección con personalidad propia es un bloque: `src/components/blocks/hero.astro`
+   más `src/cms/blocks/hero.cms.ts`. Los bloques básicos sirven para las páginas que cree el cliente;
+   ajústalos a la tipografía y colores de la web, porque son archivos suyos.
+3. Guarda el contenido real en `src/data/`. Menú, contacto, horario y redes van en un global.
+4. Declara páginas, globales y colecciones en `cms.config.ts`.
+5. Personaliza el panel (`admin`): marca, colores, menú, accesos directos. Cada cliente, el suyo.
+6. Pregúntate qué hace el cliente cada semana. Si un formulario normal le queda torpe (plano de mesas,
+   calendario, carta por alérgenos), créale un widget o una pantalla.
+
+## Caso B: web existente
+
+1. Instala `astromeleon`. `npx astromeleon scan` para localizar textos fijos y datos, y `npx astromeleon init`.
+2. Antes de tocar nada, compila y guarda una copia de `dist/`.
+3. Mueve a JSON solo lo que el cliente vaya a cambiar, sin cambiar el HTML resultante. Dos formas:
+   - Diseño cerrado: la página conserva su maquetación y lee valores. Usa `fields` en la página:
+     ```ts
+     pages: { home: { label: 'Inicio', path: 'src/data/home.json', previewPath: '/',
+       fields: { title: fields.text({ label: 'Titular' }) } } }
+     ```
+     ```astro
+     ---
+     import home from '../data/home.json';
+     ---
+     <h1 data-cms-field="title">{home.fields.title}</h1>
+     ```
+   - Secciones reordenables: conviértelas en bloques (`blocks`).
+4. Si la web ya tiene un JSON o una colección, declárala tal cual: `path` y `directory` apuntan a
+   donde estén los archivos. No los muevas.
+5. Compila otra vez y compara el HTML con la copia.
+
+Los textos que coinciden con un valor del JSON se pueden pulsar aunque no tengan atributos. Añade
+`data-cms-*` donde haya textos repetidos, atributos o transformaciones.
+
+## Config
+
+```ts
+import { defineCmsConfig, fields } from 'astromeleon';
+
+export default defineCmsConfig({
+  siteName: 'Magnesia',
+  mediaDir: 'public/uploads',       // por defecto
+  mediaPublicPath: '/uploads',      // por defecto
+  adminPath: '/admin',              // por defecto
+
+  globals: {
+    settings: { label: 'Datos', icon: 'clock', path: 'src/data/settings.json', previewPath: '/',
+      fields: { phone: fields.text({ label: 'Teléfono' }) } },
+  },
+  pages: {
+    home: { label: 'Portada', path: 'src/data/home.json', previewPath: '/' },
+    // allowedBlocks: ['hero'], lockStructure: true (edita pero no mueve), fields: {...},
+    // source: 'src/pages/x.astro' si no se deduce de previewPath
+  },
+  dynamicPages: { label: 'Páginas', directory: 'src/data/pages', routePrefix: '/',
+    initialBlocks: [{ type: 'section' }] },
+  collections: {
+    blog: { label: 'Blog', singular: 'Artículo', directory: 'src/content/blog',
+      format: 'md',                 // 'md' | 'mdx' | 'json'
+      slugField: 'title', previewPathPrefix: '/blog',
+      hideBody: false,              // true: solo campos, sin editor de texto
+      fields: { title: fields.text({ label: 'Título' }) } },
+  },
+  admin: { /* ver "Panel" */ },
+});
+```
+
+La config se evalúa en Node: puede importar módulos TypeScript de la web, pero no `.astro`.
+
+### Formato de los JSON
+
+Global: un objeto con sus campos. Entrada de colección JSON: igual, un archivo por entrada. Página:
+
+```json
+{ "slug": "home", "title": "Inicio", "seo": { "title": "", "description": "", "ogImage": "" },
+  "fields": {},
+  "blocks": [{ "_id": "hero-1", "_type": "hero", "_visible": true, "data": { "title": "Hola" } }] }
+```
+
+`_id` es único en la página y no cambia. Opcionales en un bloque: `_style` (ajustes genéricos del
+cliente) y `_locked: true` (se edita, pero no se mueve ni se borra). Una página creada desde el panel
+puede llevar `"published": false`.
+
+## Campos
+
+Comunes: `label` (obligatorio), `description`, `required` (por defecto `true`), `defaultValue`,
+`tab: 'content' | 'style' | 'advanced'`, `width: 'full' | 'half'`,
+`showIf: { field, equals }` o `{ field, notEmpty: true }`, `cssVar: '--color-x'` (actualiza esa
+variable en `:root` en la vista previa; la web debe pintarla también por su cuenta).
+
+| Campo | Valor | Opciones propias |
+| --- | --- | --- |
+| `text`, `textarea` | string | `placeholder`, `maxLength` |
+| `richtext` | string HTML sencillo; se pinta con `set:html` | |
+| `number` | number | `min`, `max`, `step`, `unit`, `display: 'slider'` |
+| `boolean` | boolean | |
+| `color` | string | |
+| `select` | string | `options: [{ label, value }]`, `display: 'buttons'` |
+| `image` | string (URL) | `accept` |
+| `gallery` | `{ src, alt? }[]` | |
+| `link` | `{ label, url, newTab? }` | |
+| `date` | `'AAAA-MM-DD'` | |
+| `icon` | string | `options` |
+| `tags` | string[] | `suggestions` |
+| `reference` | slug de una entrada | `collection` |
+| `group` | objeto | `fields` |
+| `list` | objeto[] | `fields`, `itemLabelField` |
+| `blocks` | bloques anidados | `allowedBlocks`, `max` |
+| `custom` | cualquier JSON | `widget`, `options`; pon siempre `defaultValue` |
+
+## Bloques
+
+`src/cms/blocks/tarifas.cms.ts` (el nombre del archivo es el `_type`):
+
+```ts
+import { defineBlock, fields } from 'astromeleon';
+
+export default defineBlock({
+  label: 'Tarifas', icon: 'ticket', category: 'Magnesia', description: 'Tabla de precios',
+  fields: {
+    title: fields.text({ label: 'Título' }),
+    items: fields.list({ label: 'Precios', itemLabelField: 'name', fields: {
+      name: fields.text({ label: 'Concepto', width: 'half' }),
+      price: fields.text({ label: 'Precio', width: 'half' }),
+    } }),
+  },
+  // Opcionales: initialData, presets, thumbnail, maxPerPage, hidden, styleControls: false
+});
+```
+
+`src/components/blocks/tarifas.astro` recibe `id` y `data`:
+
+```astro
+---
+interface Props { id: string; data: { title: string; items: Array<{ name: string; price: string }> } }
+const { data } = Astro.props;
+---
+<section>
+  <h2 data-cms-field="title">{data.title}</h2>
+  {data.items.map((item, i) => <p data-cms-field={`items.${i}.name`}>{item.name}</p>)}
+</section>
+```
+
+Contenedor (una "cajita" donde se sueltan otros bloques): un campo `fields.blocks` y, en el componente,
+`<Blocks blocks={data.content} container={`${id}:content`} />`. Dentro de una lista, la ruta completa:
+`${id}:columns.${i}.content`. Mira `section` y `columns` tras `npx astromeleon add section columns`.
+
+Pon `initialData` a los bloques que vacíos no se entiendan. Da nombres que el cliente usaría.
+
+## Atributos para el editor visual
+
+Son HTML inerte: sin el plugin no hacen nada.
+
+| Atributo | Dónde |
+| --- | --- |
+| `data-cms-blocks="<id de página>"` o `"<id de bloque>:<campo>"` | contenedor de una lista de bloques |
+| `data-cms-block="<_id>"` | envoltorio de cada bloque |
+| `data-cms-field="ruta.0.campo"` | elemento que enseña ese valor; permite escribir encima |
+| `data-cms-global="settings.phone"` | valor de un global |
+| `data-cms-body` | contenedor del cuerpo Markdown de una entrada |
+| `data-cms-styles` | junto a `data-cms-blocks`, si la plantilla aplica `_style` (activa Estilo y Avanzado) |
+
+`Blocks.astro` ya pone los de bloques. Si usas tu propio renderizador, añádelos tú.
+
+## Vista previa
+
+El panel pinta la página real de Astro con los borradores. Para que se vean:
+
+- Importa los JSON con normalidad (`import home from '../data/home.json'` o `import.meta.glob`), pero
+  **lee sus valores dentro del frontmatter o de una función**, no en el nivel superior de un módulo
+  `.ts`. Mal: `export const menu = settings.menu`. Bien: `export const getMenu = () => settings.menu`.
+- No uses `structuredClone` sobre el JSON importado; usa `{ ...dato }` o `JSON.parse(JSON.stringify())`.
+- Las colecciones de `astro:content` y los Markdown se actualizan campo a campo, no con la página entera.
+- Los scripts del cliente deben usar delegación de eventos (`document.addEventListener('click', …)`),
+  porque la vista previa sustituye trozos del DOM sin recargar.
+- La plantilla `[...slug].astro` toma el `slug` de los datos, no del nombre del archivo.
+
+## Widgets: editor propio para un campo
+
+`src/cms/widgets/pared.ts`, usado con `fields.custom({ label, widget: 'pared', defaultValue: [] })`:
+
+```ts
+import { defineWidget } from 'astromeleon/admin';
+
+export default defineWidget<number[]>({
+  mount(element, { value, options, data, onChange, api }) {
+    const input = document.createElement('input');
+    input.className = 'ap-input';
+    input.value = value.join(', ');
+    input.oninput = () => onChange(input.value.split(',').map(Number));
+    element.append(input);
+    return {
+      update(next) { if (document.activeElement !== input) input.value = next.join(', '); },
+      destroy() {},
+    };
+  },
+});
+```
+
+`data` son los demás campos del mismo bloque o entrada. Con `update` el widget no se vuelve a montar
+al deshacer o cambiar otro campo. Vale DOM puro, React, Svelte o lo que la web tenga instalado.
+
+## Pantallas propias
+
+`src/cms/panels/rotacion.ts` aparece en el menú como `panel:rotacion`:
+
+```ts
+import { definePanel } from 'astromeleon/admin';
+
+export default definePanel({
+  label: 'Rotación', icon: 'refresh', description: 'Qué toca renovar',
+  mount(element, { api }) {
+    const render = async () => { const items = await api.listEntries('bloques'); /* pinta */ };
+    void render();
+    return { destroy: api.onChange(() => void render()) };
+  },
+});
+```
+
+`api`: `getGlobal(id)`, `setGlobal(id, data)`, `listEntries(col)`, `saveEntry(col, slug, data, body?)`,
+`deleteEntry(col, slug)`, `pickMedia()`, `navigate('page:home' | 'entry:blog/hola' | 'panel:x' | …)`,
+`notify(texto, 'error'?)`, `onChange(fn)`. Todo se guarda como borrador y sale con el botón Publicar.
+
+Estilos listos: `.ap-input .ap-button .ap-button-primary .ap-button-quiet .ap-card .ap-hint .ap-label`.
+Variables: `--ap-accent --ap-accent-text --ap-bg --ap-surface --ap-raised --ap-text --ap-muted
+--ap-border --ap-danger --ap-radius --ap-font --ap-heading-font`. El CSS propio va en `admin.css`;
+úsalas para que funcione en claro y oscuro.
+
+## Panel: un mundo por cliente
+
+```ts
+admin: {
+  brand: { name: 'Magnesia', logo: '/logo.svg', tagline: 'Panel de la sala' },
+  appearance: 'light',             // 'dark' (por defecto) | 'light' | 'auto'
+  theme: {
+    font: '"Instrument Sans Variable", sans-serif', headingFont: '…', radius: 10,
+    light: { accent, accentText, background, surface, surfaceRaised, text, textMuted, border },
+    dark:  { /* los mismos */ },
+  },
+  nav: [
+    { items: ['home', 'panel:rotacion', 'collection:bloques'] },
+    { label: 'La web', items: ['page:home', 'pages', 'media', 'global:settings'] },
+  ],                               // lo que no nombres aparece al final
+  dashboard: { title: 'Hola, equipo', message: '…',
+    shortcuts: [{ label: 'Montar un bloque', description: '…', icon: 'mountain', target: 'collection:bloques' }] },
+  palette: ['#2f55c8', '#ffc81f'], // colores sugeridos en todos los selectores
+}
+```
+
+Iconos por nombre: align-left anchor armchair award bell book box briefcase building button calendar
+camera chart accordion clock cloud code coffee columns compass credit-card dumbbell euro file file-text
+flag flame folder carousel gift globe graduation grid hammer hands heading heart home image images
+gallery layers dashboard layout leaf lightbulb link list tree lock mail map map-pin megaphone menu
+message minus separator mountain music navigation newspaper package palette panels paw phone play plane
+puzzle quote refresh rocket rows section ruler scissors search settings share shield bag cart sparkles
+square star stethoscope store sun table tag target ticket timer toggle trending trophy truck text type
+user users utensils video wallet wine wrench zap. También vale un emoji, un `<svg>` o una ruta.
+
+## Extensiones reutilizables
+
+```ts
+// src/cms/extensions/reservas.cms.ts
+import { defineExtension, fields } from 'astromeleon';
+export default defineExtension({
+  name: 'reservas',
+  blocks: { reserva: { label: 'Reservar', fields: { title: fields.text({ label: 'Título' }) } } },
+  // también globals, pages, collections y admin
+});
+```
+
+Lo declarado en `cms.config.ts` gana. Para llevarla a otra web, copia el archivo, sus widgets y sus
+componentes.
+
+## Producción
+
+En `astro dev` se entra sin contraseña y se escribe en disco. Publicada, cada "Publicar" es un commit
+en GitHub. Hace falta un adaptador de servidor (Cloudflare, Vercel, Netlify, Node); las páginas siguen
+siendo estáticas. Variables en `.env.example`. Detalles y alternativa con Worker: `README.md`.
+
+## Desinstalar
+
+Quita `astromeleon()` y su import de `astro.config`, y ejecuta `npm uninstall astromeleon`. La web queda
+igual. Deja `src/cms/`: al reinstalar vuelve a funcionar todo. Si usas `astro check` mientras tanto,
+añade `"src/cms"` a `exclude` en `tsconfig.json`.

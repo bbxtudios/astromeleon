@@ -1,0 +1,43 @@
+---
+import type { Bloque } from '../lib/bloques';
+import { CIRCUITS, SHAPES, WALL, holdTransform } from '../lib/wall';
+
+interface Props {
+  bloques: Bloque[];
+  /** Bloque encendido al cargar. */
+  active?: string;
+  label: string;
+}
+const { bloques, active, label } = Astro.props;
+---
+
+<svg viewBox={`0 0 ${WALL.width} ${WALL.height}`} role="img" aria-label={label} class="block w-full overflow-visible">
+  {
+    bloques.map((bloque) => {
+      const { fill, shade } = CIRCUITS[bloque.circuit];
+      const climbed = [...bloque.holds].sort((a, b) => b.y - a.y);
+      return (
+        <g class="problem" data-problem={bloque.slug} data-on={bloque.slug === active ? '' : undefined}>
+          {climbed.map((hold, step) => (
+            <g transform={holdTransform(hold)}>
+              <g class="hold" style={{ '--step': step }}>
+                <path d={SHAPES[hold.shape].outline} fill="#0b1230" opacity="0.28" transform="translate(5 8)" />
+                <path d={SHAPES[hold.shape].outline} fill={fill} />
+                <path d={SHAPES[hold.shape].edge} fill="none" stroke={shade} stroke-width="4" stroke-linecap="round" />
+                <circle cy={hold.shape === 'foot' ? 3 : 10} r={hold.shape === 'foot' ? 3 : 5} fill={shade} />
+              </g>
+              {hold.role && (
+                <g transform={`rotate(${-hold.turn}) translate(0 ${hold.role === 'top' ? -62 : 58})`}>
+                  <rect x="-38" y="-15" width="76" height="30" fill="#fff" />
+                  <text y="6.5" text-anchor="middle" font-size="19" font-weight="650" fill="#141a3a">
+                    {hold.role === 'top' ? 'TOP' : 'Salida'}
+                  </text>
+                </g>
+              )}
+            </g>
+          ))}
+        </g>
+      );
+    })
+  }
+</svg>

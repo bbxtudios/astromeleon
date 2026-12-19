@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) =>
+  b.data.publishedAt.localeCompare(a.data.publishedAt)
+);
+
+const categoryLabels: Record<'arquitectura' | 'diseno' | 'rendimiento', string> = {
+  arquitectura: 'Arquitectura',
+  diseno: 'Diseño',
+  rendimiento: 'Rendimiento',
+};
+---
+
+<BaseLayout
+  title="Blog | Nova Studio Digital"
+  description="Artículos sobre Astro 7, edición visual basada en Git y arquitecturas Edge."
+>
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-6">
+      <div class="max-w-2xl">
+        <p style="color: var(--color-accent);" class="text-xs font-bold uppercase tracking-widest mb-3">
+          Colección Markdown / MDX
+        </p>
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Blog de Ingeniería
+        </h1>
+        <p class="mt-4 text-base text-slate-400">
+          Entradas gestionadas como archivos <code>.mdx</code> en el repositorio y validadas en tiempo de compilación con el SDK de Astromeleon.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 md:grid-cols-2">
+        {posts.map((post) => (
+          <article class="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/50 p-7 transition hover:border-slate-700">
+            <div>
+              <div class="flex items-center gap-3 text-xs text-slate-400 mb-4">
+                <span class="rounded-full border border-sky-400/30 bg-sky-500/10 px-2.5 py-0.5 font-semibold text-sky-300">
+                  {categoryLabels[post.data.category]}
+                </span>
+                <time datetime={post.data.publishedAt}>{post.data.publishedAt}</time>
+                <span>·</span>
+                <span>{post.data.author}</span>
+              </div>
+
+              <h2 class="text-xl font-bold text-white group-hover:text-sky-300 transition">
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+              </h2>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                {post.data.excerpt}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800/80">
+              <a
+                href={`/blog/${post.id}`}
+                style="color: var(--color-primary);"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+              >
+                Leer artículo completo →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

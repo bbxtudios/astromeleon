@@ -1,0 +1,79 @@
+{
+  "name": "Papel de fumar",
+  "holds": [
+    {
+      "x": 250,
+      "y": 560,
+      "shape": "jug",
+      "turn": 35,
+      "role": "start"
+    },
+    {
+      "x": 345,
+      "y": 492,
+      "shape": "sloper",
+      "turn": -10
+    },
+    {
+      "x": 254,
+      "y": 424,
+      "shape": "crimp",
+      "turn": 35
+    },
+    {
+      "x": 411,
+      "y": 356,
+      "shape": "sloper",
+      "turn": -25
+    },
+    {
+      "x": 319,
+      "y": 289,
+      "shape": "crimp",
+      "turn": 10
+    },
+    {
+      "x": 476,
+      "y": 221,
+      "shape": "crimp",
+      "turn": 20
+    },
+    {
+      "x": 385,
+      "y": 153,
+      "shape": "crimp",
+      "turn": -25
+    },
+    {
+      "x": 480,
+      "y": 85,
+      "shape": "jug",
+      "turn": 35,
+      "role": "top"
+    },
+    {
+      "x": 180,
+      "y": 640,
+      "shape": "foot",
+      "turn": 0
+    },
+    {
+      "x": 325,
+      "y": 635,
+      "shape": "foot",
+      "turn": 40
+    },
+    {
+      "x": 186,
+      "y": 444,
+      "shape": "foot",
+      "turn": 0
+    }
+  ],
+  "circuit": "blanco",
+  "sector": "placa",
+  "setter": "Samir",
+  "date": "2026-11-24",
+  "notes": "Todo es confiar en el pie izquierdo. Respira antes del último paso.",
+  "active": true
+}

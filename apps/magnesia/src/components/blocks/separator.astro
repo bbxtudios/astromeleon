@@ -1,0 +1,11 @@
+---
+interface Props {
+  id: string;
+  data: { space: number; line: boolean };
+}
+const { data } = Astro.props;
+---
+
+<div style={{ paddingBlock: `${data.space / 2}px` }}>
+  {data.line ? <hr class="border-current/20" /> : <div />}
+</div>

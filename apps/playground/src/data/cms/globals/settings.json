@@ -1,0 +1,23 @@
+{
+  "siteName": "Nova Studio Digital",
+  "tagline": "Webs ultrarrápidas con edición visual sobre Git",
+  "logo": "/uploads/logo.svg",
+  "primaryColor": "#0ea5e9",
+  "accentColor": "#38bdf8",
+  "backgroundColor": "#020617",
+  "seo": {
+    "defaultTitle": "Nova Studio Digital — CMS Visual Git-Based para Astro",
+    "defaultDescription": "Gestiona páginas por bloques, estilos globales, medios y blog desde /admin sin bases de datos."
+  },
+  "footerText": "© 2026 Nova Studio Digital. Impulsado por Astro 7 + Astromeleon.",
+  "socialLinks": [
+    {
+      "platform": "GitHub",
+      "url": "https://github.com"
+    },
+    {
+      "platform": "X / Twitter",
+      "url": "https://x.com"
+    }
+  ]
+}

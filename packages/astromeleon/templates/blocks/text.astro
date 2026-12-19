@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string;
+  data: { content: string; size: 'small' | 'normal' | 'large' };
+}
+const { data } = Astro.props;
+const SIZE = { small: 'text-sm', normal: 'text-base', large: 'text-lg md:text-xl' };
+---
+
+<div
+  data-cms-field="content"
+  set:html={data.content}
+  class:list={[
+    'max-w-[65ch] leading-relaxed in-data-[align=center]:mx-auto',
+    '[&>*+*]:mt-4 [&_a]:underline [&_a]:underline-offset-4 [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5',
+    '[&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold',
+    '[&_blockquote]:border-l-2 [&_blockquote]:border-current/30 [&_blockquote]:pl-4',
+    SIZE[data.size],
+  ]}
+/>

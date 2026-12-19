@@ -1,0 +1,245 @@
+{
+  "slug": "home",
+  "title": "Magnesia",
+  "seo": {
+    "title": "Magnesia",
+    "description": "Sala de bloque con tres sectores que se renuevan cada seis semanas. Entrada suelta, cuotas y cursos."
+  },
+  "blocks": [
+    {
+      "_id": "portada",
+      "_type": "portada",
+      "_visible": true,
+      "data": {
+        "title": "La pared cambia. Tú también.",
+        "text": "Sala de bloque sin cuerda ni arnés. Montamos un sector nuevo cada dos semanas: esto es lo que hay ahora mismo en el desplome.",
+        "link": {
+          "label": "Ven a probar",
+          "url": "/primer-dia"
+        },
+        "sector": "desplome",
+        "featured": "la-persiana"
+      },
+      "_style": {
+        "align": "left"
+      }
+    },
+    {
+      "_id": "grados",
+      "_type": "grados",
+      "_visible": true,
+      "data": {
+        "title": "Sigue un color, de abajo arriba",
+        "text": "Todas las presas del mismo color forman un bloque. Empiezas en la salida, terminas con las dos manos en el TOP y, si te caes, hay colchoneta.",
+        "levels": [
+          {
+            "circuit": "amarillo",
+            "who": "Tu primer día, con zapatillas alquiladas"
+          },
+          {
+            "circuit": "verde",
+            "who": "Ya has venido tres o cuatro veces"
+          },
+          {
+            "circuit": "naranja",
+            "who": "Escalas cada semana"
+          },
+          {
+            "circuit": "rosa",
+            "who": "Empiezas a entrenar"
+          },
+          {
+            "circuit": "blanco",
+            "who": "Llevas años en esto"
+          },
+          {
+            "circuit": "negro",
+            "who": "Mejor que quien lo montó"
+          }
+        ]
+      }
+    },
+    {
+      "_id": "novedades",
+      "_type": "novedades",
+      "_visible": true,
+      "data": {
+        "title": "Lo último que hemos montado",
+        "text": "Nerea, Iván y Samir montan los martes por la mañana. Cada bloque dura seis semanas y después se desmonta para siempre.",
+        "link": {
+          "label": "Ver toda la pared",
+          "url": "/bloques"
+        },
+        "amount": 6
+      }
+    },
+    {
+      "_id": "tarifas",
+      "_type": "tarifas",
+      "_visible": true,
+      "data": {
+        "title": "Lo que cuesta",
+        "groups": [
+          {
+            "name": "Por día",
+            "items": [
+              {
+                "name": "Entrada",
+                "detail": "Todo el día, puedes salir y volver",
+                "price": "11 €"
+              },
+              {
+                "name": "Entrada antes de las 16:00",
+                "detail": "De lunes a viernes",
+                "price": "8 €"
+              },
+              {
+                "name": "Menores de 14",
+                "detail": "Siempre con una persona adulta",
+                "price": "7 €"
+              },
+              {
+                "name": "Pies de gato",
+                "detail": "Del 28 al 48",
+                "price": "3 €"
+              }
+            ]
+          },
+          {
+            "name": "Para quedarse",
+            "items": [
+              {
+                "name": "Bono de 10",
+                "detail": "No caduca y lo puedes compartir",
+                "price": "90 €"
+              },
+              {
+                "name": "Cuota mensual",
+                "detail": "Sin permanencia ni matrícula",
+                "price": "48 €"
+              },
+              {
+                "name": "Cuota de mañanas",
+                "detail": "Hasta las 16:00, de lunes a viernes",
+                "price": "34 €"
+              },
+              {
+                "name": "Trimestre",
+                "detail": "Incluye una clase de técnica",
+                "price": "129 €"
+              }
+            ]
+          }
+        ],
+        "note": "Con carné joven, de estudiante o de paro, un 15 % menos en las cuotas. La magnesia líquida está incluida; la de bola no se puede usar en la sala."
+      }
+    },
+    {
+      "_id": "cursos",
+      "_type": "cursos",
+      "_visible": true,
+      "data": {
+        "title": "Aprende con quien monta los bloques",
+        "text": "Grupos de ocho personas como máximo. Si faltas un día, lo recuperas en otro grupo.",
+        "items": [
+          {
+            "name": "Iniciación en cuatro tardes",
+            "when": "Martes, 18:30 a 20:00",
+            "price": "65 €",
+            "full": false,
+            "text": "Caer bien, usar los pies y leer un bloque antes de tocarlo. Incluye entrada y pies de gato los días de clase, y al terminar tienes dos semanas libres para practicar."
+          },
+          {
+            "name": "Escuela infantil",
+            "when": "Miércoles, 17:30 a 18:45",
+            "price": "42 € al mes",
+            "full": true,
+            "text": "De 7 a 12 años. Juegos en la pared, equilibrio y mucha colchoneta."
+          },
+          {
+            "name": "Técnica de desplome",
+            "when": "Jueves, 20:00 a 21:30",
+            "price": "55 € al mes",
+            "full": false,
+            "text": "Talones, empeines y tensión de cuerpo para quien ya escala naranjas."
+          }
+        ]
+      }
+    },
+    {
+      "_id": "dudas",
+      "_type": "section",
+      "_visible": true,
+      "data": {
+        "width": "normal",
+        "space": "large",
+        "content": [
+          {
+            "_id": "dudas-cols",
+            "_type": "columns",
+            "_visible": true,
+            "data": {
+              "layout": "last",
+              "gap": 64,
+              "center": false,
+              "columns": [
+                {
+                  "content": [
+                    {
+                      "_id": "dudas-titulo",
+                      "_type": "heading",
+                      "_visible": true,
+                      "data": {
+                        "text": "Antes de venir",
+                        "level": "h2",
+                        "size": "large"
+                      }
+                    },
+                    {
+                      "_id": "dudas-texto",
+                      "_type": "text",
+                      "_visible": true,
+                      "data": {
+                        "content": "<p>¿Te queda otra duda? Llámanos o pregunta en la barra: siempre hay alguien del equipo.</p>",
+                        "size": "normal"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "_id": "dudas-lista",
+                      "_type": "accordion",
+                      "_visible": true,
+                      "data": {
+                        "items": [
+                          {
+                            "title": "¿Tengo que reservar?",
+                            "content": "<p>No. Solo las clases y los cumpleaños necesitan reserva. Los días de lluvia, entre las seis y las ocho, se llena bastante.</p>"
+                          },
+                          {
+                            "title": "¿Qué ropa llevo?",
+                            "content": "<p>La que te deje levantar la rodilla hasta el pecho. Los pies de gato los alquilas aquí; trae calcetines finos.</p>"
+                          },
+                          {
+                            "title": "¿Es peligroso?",
+                            "content": "<p>Te vas a caer, y de eso se trata. La pared más alta tiene 4,5 metros y la colchoneta, 40 centímetros. El primer día te enseñamos a caer.</p>"
+                          },
+                          {
+                            "title": "¿Pueden venir niños?",
+                            "content": "<p>Sí, desde los 5 años y siempre con una persona adulta en la colchoneta.</p>"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

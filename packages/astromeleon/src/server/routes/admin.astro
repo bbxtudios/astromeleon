@@ -1,0 +1,37 @@
+---
+import cmsConfig from 'virtual:astromeleon/config';
+import { basePath } from 'virtual:astromeleon/runtime';
+
+export const prerender = true;
+
+const adminPath = `${basePath}${cmsConfig.adminPath ?? '/admin'}`;
+const name = cmsConfig.admin?.brand?.name ?? cmsConfig.siteName;
+// Lo justo para que la pantalla de acceso ya sea la de esta web; el resto de la config exige sesión.
+const { brand, theme, appearance } = cmsConfig.admin ?? {};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{name} · Panel</title>
+    <link rel="stylesheet" href={`${adminPath}/_assets/admin.css`} />
+  </head>
+  <body>
+    <div
+      id="astromeleon-admin-root"
+      data-base={basePath}
+      data-admin-path={adminPath}
+      data-look={JSON.stringify({ brand: { ...brand, name }, theme, appearance })}
+      data-api-base={cmsConfig.apiBaseUrl ?? `${basePath}/api/cms`}
+    >
+    </div>
+    <!-- Primero las extensiones de la web; los módulos se ejecutan en orden. -->
+    <script>
+      import 'virtual:astromeleon/admin-extensions';
+    </script>
+    <script type="module" is:inline src={`${adminPath}/_assets/admin.js`}></script>
+  </body>
+</html>

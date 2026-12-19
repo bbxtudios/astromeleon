@@ -1,0 +1,19 @@
+---
+interface Props {
+  id: string;
+  data: { text: string; author: string; role: string };
+}
+const { data } = Astro.props;
+---
+
+<figure class="max-w-[42ch] in-data-[align=center]:mx-auto">
+  <blockquote data-cms-field="text" class="text-2xl leading-snug text-pretty">{data.text}</blockquote>
+  {
+    data.author && (
+      <figcaption class="mt-5">
+        <span data-cms-field="author" class="block font-medium">{data.author}</span>
+        {data.role && <span data-cms-field="role" class="block text-sm opacity-70">{data.role}</span>}
+      </figcaption>
+    )
+  }
+</figure>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  data: { text: string; level: 'h1' | 'h2' | 'h3'; size: 'huge' | 'large' | 'medium' | 'small' };
+}
+const { data } = Astro.props;
+const Tag = data.level;
+const SIZE = {
+  huge: 'text-5xl leading-none md:text-7xl',
+  large: 'text-3xl leading-tight md:text-5xl',
+  medium: 'text-2xl leading-snug md:text-3xl',
+  small: 'text-xl leading-snug',
+};
+---
+
+<Tag data-cms-field="text" class:list={['display', SIZE[data.size]]}>{data.text}</Tag>

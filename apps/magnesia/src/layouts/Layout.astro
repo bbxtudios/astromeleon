@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import settings from '../data/settings.json';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = settings.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === settings.name ? title : `${title} · ${settings.name}`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="wall relative z-10 text-white">
+      <div class="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-8 gap-y-2 px-5 py-5 md:h-20 md:px-10 md:py-0">
+        <a href="/" class="display mr-auto text-2xl" data-cms-global="settings.name">{settings.name}</a>
+        <nav aria-label="Principal" class="flex flex-wrap gap-x-6 gap-y-1 font-medium max-sm:w-full">
+          {settings.menu.map((item, index) => (
+            <a href={item.link.url} class="underline-offset-4 hover:underline" data-cms-global={`settings.menu.${index}.link`}>{item.link.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="bg-mat text-white">
+      <div class="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-10 md:py-24">
+        <div>
+          <p class="display text-4xl md:text-6xl" data-cms-global="settings.name">{settings.name}</p>
+          <address class="mt-6 not-italic">
+            <span data-cms-global="settings.address">{settings.address}</span><br />
+            <a class="underline underline-offset-4" href={`tel:${settings.phone.replace(/\s/g, '')}`} data-cms-global="settings.phone">{settings.phone}</a><br />
+            <a class="underline underline-offset-4" href={`mailto:${settings.email}`} data-cms-global="settings.email">{settings.email}</a>
+          </address>
+        </div>
+        <div class="md:col-span-2">
+          <h2 class="text-xl font-semibold">Horario</h2>
+          <dl class="mt-4 max-w-md">
+            {settings.hours.map((row, index) => (
+              <div class="flex justify-between gap-6 border-t border-white/20 py-2.5">
+                <dt data-cms-global={`settings.hours.${index}.days`}>{row.days}</dt>
+                <dd class="tabular-nums" data-cms-global={`settings.hours.${index}.time`}>{row.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

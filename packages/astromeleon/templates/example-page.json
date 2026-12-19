@@ -1,0 +1,25 @@
+{
+  "slug": "__SLUG__",
+  "title": "Página de ejemplo",
+  "seo": {},
+  "published": false,
+  "blocks": [
+    {
+      "_id": "section-ejemplo",
+      "_type": "section",
+      "_visible": true,
+      "data": {
+        "content": [
+          {
+            "_id": "heading-ejemplo",
+            "_type": "heading",
+            "_visible": true,
+            "data": { "text": "Página de ejemplo", "level": "h1", "size": "large" }
+          }
+        ],
+        "width": "normal",
+        "space": "normal"
+      }
+    }
+  ]
+}

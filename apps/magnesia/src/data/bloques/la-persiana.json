@@ -1,0 +1,79 @@
+{
+  "name": "La persiana",
+  "holds": [
+    {
+      "x": 330,
+      "y": 560,
+      "shape": "jug",
+      "turn": 20,
+      "role": "start"
+    },
+    {
+      "x": 436,
+      "y": 492,
+      "shape": "pinch",
+      "turn": 20
+    },
+    {
+      "x": 342,
+      "y": 423,
+      "shape": "sloper",
+      "turn": -25
+    },
+    {
+      "x": 525,
+      "y": 356,
+      "shape": "sloper",
+      "turn": -10
+    },
+    {
+      "x": 442,
+      "y": 282,
+      "shape": "crimp",
+      "turn": 0
+    },
+    {
+      "x": 613,
+      "y": 221,
+      "shape": "sloper",
+      "turn": -25
+    },
+    {
+      "x": 505,
+      "y": 142,
+      "shape": "sloper",
+      "turn": -25
+    },
+    {
+      "x": 640,
+      "y": 85,
+      "shape": "jug",
+      "turn": 10,
+      "role": "top"
+    },
+    {
+      "x": 260,
+      "y": 640,
+      "shape": "foot",
+      "turn": 40
+    },
+    {
+      "x": 405,
+      "y": 635,
+      "shape": "foot",
+      "turn": 0
+    },
+    {
+      "x": 433,
+      "y": 418,
+      "shape": "foot",
+      "turn": 40
+    }
+  ],
+  "circuit": "rosa",
+  "sector": "desplome",
+  "setter": "Nerea",
+  "date": "2026-12-09",
+  "notes": "El talón en la salida vale más que los dos brazos. No cortes pies hasta la pinza.",
+  "active": true
+}

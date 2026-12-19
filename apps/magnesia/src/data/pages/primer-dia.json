@@ -1,0 +1,145 @@
+{
+  "slug": "primer-dia",
+  "title": "Tu primer día",
+  "seo": {
+    "description": "Qué hacer, qué traer y cuánto cuesta la primera vez en Magnesia."
+  },
+  "published": true,
+  "blocks": [
+    {
+      "_id": "intro",
+      "_type": "section",
+      "_visible": true,
+      "data": {
+        "width": "normal",
+        "space": "large",
+        "content": [
+          {
+            "_id": "intro-titulo",
+            "_type": "heading",
+            "_visible": true,
+            "data": {
+              "text": "Tu primer día",
+              "level": "h1",
+              "size": "huge"
+            }
+          },
+          {
+            "_id": "intro-texto",
+            "_type": "text",
+            "_visible": true,
+            "data": {
+              "content": "<p>No hace falta saber nada ni venir con nadie. Entra, di que es tu primera vez y en diez minutos estarás en la pared.</p>",
+              "size": "large"
+            }
+          },
+          {
+            "_id": "intro-aire",
+            "_type": "separator",
+            "_visible": true,
+            "data": {
+              "space": 40,
+              "line": false
+            }
+          },
+          {
+            "_id": "pasos",
+            "_type": "columns",
+            "_visible": true,
+            "data": {
+              "layout": "equal",
+              "gap": 48,
+              "center": false,
+              "columns": [
+                {
+                  "content": [
+                    {
+                      "_id": "paso-1",
+                      "_type": "heading",
+                      "_visible": true,
+                      "data": {
+                        "text": "Te explicamos la sala",
+                        "level": "h2",
+                        "size": "medium"
+                      }
+                    },
+                    {
+                      "_id": "paso-1-t",
+                      "_type": "text",
+                      "_visible": true,
+                      "data": {
+                        "content": "<p>Cómo se lee un bloque, dónde no hay que ponerse y cómo caer. Son diez minutos, gratis y a cualquier hora.</p>",
+                        "size": "normal"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "_id": "paso-2",
+                      "_type": "heading",
+                      "_visible": true,
+                      "data": {
+                        "text": "Pruebas los amarillos",
+                        "level": "h2",
+                        "size": "medium"
+                      }
+                    },
+                    {
+                      "_id": "paso-2-t",
+                      "_type": "text",
+                      "_visible": true,
+                      "data": {
+                        "content": "<p>Son escaleras con presas grandes. Haz tres o cuatro y descansa: los antebrazos se cansan antes que las ganas.</p>",
+                        "size": "normal"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "_id": "paso-3",
+                      "_type": "heading",
+                      "_visible": true,
+                      "data": {
+                        "text": "Vuelves cuando quieras",
+                        "level": "h2",
+                        "size": "medium"
+                      }
+                    },
+                    {
+                      "_id": "paso-3-t",
+                      "_type": "text",
+                      "_visible": true,
+                      "data": {
+                        "content": "<p>La entrada vale todo el día. Si te haces la cuota esa misma semana, te la descontamos.</p>",
+                        "size": "normal"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "_id": "intro-boton",
+            "_type": "button",
+            "_visible": true,
+            "_style": {
+              "marginTop": 24
+            },
+            "data": {
+              "link": {
+                "label": "Ver tarifas",
+                "url": "/#tarifas"
+              },
+              "variant": "solid"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

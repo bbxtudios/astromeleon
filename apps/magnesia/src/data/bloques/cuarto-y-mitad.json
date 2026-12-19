@@ -1,0 +1,79 @@
+{
+  "name": "Cuarto y mitad",
+  "holds": [
+    {
+      "x": 520,
+      "y": 560,
+      "shape": "jug",
+      "turn": -10,
+      "role": "start"
+    },
+    {
+      "x": 607,
+      "y": 497,
+      "shape": "jug",
+      "turn": -25
+    },
+    {
+      "x": 487,
+      "y": 424,
+      "shape": "pinch",
+      "turn": 20
+    },
+    {
+      "x": 625,
+      "y": 356,
+      "shape": "jug",
+      "turn": 0
+    },
+    {
+      "x": 515,
+      "y": 289,
+      "shape": "jug",
+      "turn": -10
+    },
+    {
+      "x": 653,
+      "y": 221,
+      "shape": "jug",
+      "turn": -25
+    },
+    {
+      "x": 559,
+      "y": 149,
+      "shape": "sloper",
+      "turn": 20
+    },
+    {
+      "x": 669,
+      "y": 78,
+      "shape": "jug",
+      "turn": 35,
+      "role": "top"
+    },
+    {
+      "x": 450,
+      "y": 640,
+      "shape": "foot",
+      "turn": 40
+    },
+    {
+      "x": 595,
+      "y": 635,
+      "shape": "foot",
+      "turn": 20
+    },
+    {
+      "x": 560,
+      "y": 439,
+      "shape": "foot",
+      "turn": 0
+    }
+  ],
+  "circuit": "naranja",
+  "sector": "cueva",
+  "setter": "Nerea",
+  "date": "2026-11-03",
+  "notes": "Hay un descanso de rodilla escondido en el volumen del centro.",
+  "active": true
+}

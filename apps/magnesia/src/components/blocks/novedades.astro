@@ -1,0 +1,38 @@
+---
+import { formatDate, getBloques } from '../../lib/bloques';
+import { CIRCUITS, SECTORS, SHAPES } from '../../lib/wall';
+
+interface Props {
+  id: string;
+  data: { title: string; text: string; amount: number; link: { label: string; url: string } };
+}
+const { data } = Astro.props;
+const bloques = getBloques().slice(0, data.amount);
+---
+
+<section class="mx-auto grid max-w-[1400px] gap-x-16 gap-y-10 px-5 pt-24 md:px-10 md:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+  <div>
+    <h2 data-cms-field="title" class="display text-3xl md:text-5xl">{data.title}</h2>
+    <p data-cms-field="text" class="mt-5 max-w-[44ch]">{data.text}</p>
+    <a href={data.link.url} data-cms-field="link" class="mt-6 inline-block font-semibold underline underline-offset-4">{data.link.label}</a>
+  </div>
+  <ul>
+    {
+      bloques.map((bloque) => (
+        <li class="border-t-2 border-ink/12">
+          <a href={`/bloques/${bloque.slug}`} class="group grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 py-4">
+            <svg viewBox="-60 -56 120 112" aria-hidden="true" class="w-12 transition-transform group-hover:-rotate-12">
+              <path d={SHAPES.sloper.outline} fill={CIRCUITS[bloque.circuit].fill} stroke="#141a3a" stroke-opacity={bloque.circuit === 'blanco' ? 0.25 : 0} stroke-width="2" />
+              <circle cy="10" r="6" fill={CIRCUITS[bloque.circuit].shade} />
+            </svg>
+            <span>
+              <span class="block text-lg leading-tight font-semibold group-hover:underline">{bloque.name}</span>
+              <span class="text-ink/70">{SECTORS[bloque.sector]}, {formatDate(bloque.date)}</span>
+            </span>
+            <span class="font-semibold tabular-nums">{CIRCUITS[bloque.circuit].grade}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,26 @@
+---
+import { withBase } from './url';
+
+interface Props {
+  id: string;
+  data: { images: Array<{ src: string; alt?: string }>; columns: number };
+}
+const { data } = Astro.props;
+---
+
+<ul class="grid grid-cols-2 gap-3 md:grid-cols-(--columns)" style={{ '--columns': `repeat(${data.columns}, minmax(0, 1fr))` }}>
+  {
+    data.images.map((image, index) => (
+      <li>
+        <img
+          src={withBase(image.src)}
+          alt={image.alt ?? ''}
+          loading="lazy"
+          decoding="async"
+          data-cms-field={`images.${index}.src`}
+          class="aspect-square w-full object-cover"
+        />
+      </li>
+    ))
+  }
+</ul>

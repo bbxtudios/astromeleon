@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+  data: { items: Array<{ title: string; content: string }> };
+}
+const { id, data } = Astro.props;
+---
+
+<div class="divide-y divide-current/15 border-y border-current/15">
+  {
+    data.items.map((item, index) => (
+      <details name={id} class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
+          <span data-cms-field={`items.${index}.title`}>{item.title}</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="flex-none transition-transform group-open:rotate-45">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </summary>
+        <div data-cms-field={`items.${index}.content`} set:html={item.content} class="max-w-[65ch] pb-6 leading-relaxed opacity-80 [&>*+*]:mt-3 [&_a]:underline" />
+      </details>
+    ))
+  }
+</div>

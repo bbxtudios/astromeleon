@@ -1,0 +1,73 @@
+{
+  "name": "Murciélago",
+  "holds": [
+    {
+      "x": 180,
+      "y": 560,
+      "shape": "jug",
+      "turn": 0,
+      "role": "start"
+    },
+    {
+      "x": 282,
+      "y": 481,
+      "shape": "jug",
+      "turn": 35
+    },
+    {
+      "x": 198,
+      "y": 402,
+      "shape": "pinch",
+      "turn": 35
+    },
+    {
+      "x": 362,
+      "y": 322,
+      "shape": "pinch",
+      "turn": 35
+    },
+    {
+      "x": 278,
+      "y": 243,
+      "shape": "jug",
+      "turn": 35
+    },
+    {
+      "x": 442,
+      "y": 164,
+      "shape": "pinch",
+      "turn": 20
+    },
+    {
+      "x": 382,
+      "y": 76,
+      "shape": "jug",
+      "turn": 10,
+      "role": "top"
+    },
+    {
+      "x": 110,
+      "y": 640,
+      "shape": "foot",
+      "turn": 0
+    },
+    {
+      "x": 255,
+      "y": 635,
+      "shape": "foot",
+      "turn": 0
+    },
+    {
+      "x": 142,
+      "y": 458,
+      "shape": "foot",
+      "turn": 20
+    }
+  ],
+  "circuit": "verde",
+  "sector": "cueva",
+  "setter": "Samir",
+  "date": "2026-11-03",
+  "notes": "Sales boca abajo. Los empeines hacen el trabajo.",
+  "active": true
+}

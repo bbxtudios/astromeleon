@@ -1,0 +1,53 @@
+---
+import type { ComponentProps } from 'astro/types';
+import HeroBlock from './HeroBlock.astro';
+import FeaturesBlock from './FeaturesBlock.astro';
+import PricingBlock from './PricingBlock.astro';
+import CtaBlock from './CtaBlock.astro';
+
+interface Props {
+  pageId: string;
+  blocks: Array<{ _id: string; _type: string; _visible: boolean; data: object }>;
+}
+
+const { pageId, blocks } = Astro.props;
+---
+
+<div data-cms-blocks={pageId}>
+  {
+    blocks
+      .filter((block) => block._visible)
+      .map((block) => {
+        switch (block._type) {
+          case 'hero':
+            return (
+              <HeroBlock
+                blockId={block._id}
+                data={block.data as ComponentProps<typeof HeroBlock>['data']}
+              />
+            );
+          case 'features':
+            return (
+              <FeaturesBlock
+                blockId={block._id}
+                data={block.data as ComponentProps<typeof FeaturesBlock>['data']}
+              />
+            );
+          case 'pricing':
+            return (
+              <PricingBlock
+                blockId={block._id}
+                data={block.data as ComponentProps<typeof PricingBlock>['data']}
+              />
+            );
+          case 'cta':
+            return (
+              <CtaBlock
+                blockId={block._id}
+                data={block.data as ComponentProps<typeof CtaBlock>['data']}
+              />
+            );
+        }
+      })
+  }
+</div>

@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "astromeleon-magnesia",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  // Las claves no van aquí: se guardan con "wrangler secret put".
+  // Cambia usuario y repositorio por los tuyos: ahí guarda los cambios el panel.
+  "vars": {
+    "CMS_GITHUB_OWNER": "tu-usuario",
+    "CMS_GITHUB_REPO": "tu-repositorio",
+    "CMS_GITHUB_BRANCH": "main",
+    "CMS_GITHUB_ROOT": "apps/magnesia"
+  },
+  "observability": { "enabled": true }
+}

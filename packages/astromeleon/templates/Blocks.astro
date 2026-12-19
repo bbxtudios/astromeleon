@@ -1,0 +1,105 @@
+---
+/**
+ * Pinta una lista de bloques. Es tuyo: no importa nada de `astromeleon` y sigue funcionando sin él.
+ *
+ *   <Blocks blocks={page.blocks} container="home" />
+ *
+ * Cada bloque `_type: "hero"` lo pinta `./blocks/hero.astro`, que recibe `data` e `id`.
+ * Los atributos `data-cms-*` solo los lee el editor visual.
+ */
+import { withBase } from './blocks/url';
+
+interface BlockStyle {
+  paddingTop?: number;
+  paddingBottom?: number;
+  marginTop?: number;
+  marginBottom?: number;
+  maxWidth?: number;
+  radius?: number;
+  background?: string;
+  backgroundImage?: string;
+  textColor?: string;
+  align?: string;
+  hideOn?: string[];
+  anchor?: string;
+  className?: string;
+}
+
+interface Block {
+  _id: string;
+  _type: string;
+  _visible?: boolean;
+  _style?: BlockStyle;
+  data: object;
+}
+
+type Component = (props: { id: string; data: object }) => unknown;
+
+interface Props {
+  blocks: Block[] | undefined;
+  /** Id de la página o `<id del bloque>:<campo>` si es un hueco dentro de otro bloque. */
+  container: string;
+  class?: string;
+}
+
+const { blocks = [], container, class: className } = Astro.props;
+const components: Record<string, { default: Component } | undefined> = import.meta.glob<{
+  default: Component;
+}>('./blocks/*.astro', { eager: true });
+
+const HIDDEN: Record<string, string> = {
+  mobile: 'max-md:hidden',
+  tablet: 'md:max-lg:hidden',
+  desktop: 'lg:hidden',
+};
+
+const px = (value: number | undefined) => (value === undefined ? undefined : `${value}px`);
+
+function wrapperOf({ _style: style }: Block) {
+  // Sin ajustes, el envoltorio no existe para el diseño.
+  if (!style || Object.keys(style).length === 0) return { class: 'contents' };
+  return {
+    id: style.anchor || undefined,
+    'data-align': style.align,
+    class: [...(style.hideOn ?? []).map((device) => HIDDEN[device]), style.className]
+      .filter(Boolean)
+      .join(' '),
+    style: {
+      paddingTop: px(style.paddingTop),
+      paddingBottom: px(style.paddingBottom),
+      marginTop: px(style.marginTop),
+      marginBottom: px(style.marginBottom),
+      maxWidth: px(style.maxWidth),
+      marginInline: style.maxWidth === undefined ? undefined : 'auto',
+      borderRadius: px(style.radius),
+      overflow: style.radius ? 'hidden' : undefined,
+      backgroundColor: style.background,
+      backgroundImage: style.backgroundImage
+        ? `url("${withBase(style.backgroundImage)}")`
+        : undefined,
+      backgroundSize: style.backgroundImage ? 'cover' : undefined,
+      backgroundPosition: style.backgroundImage ? 'center' : undefined,
+      color: style.textColor,
+      textAlign: style.align,
+    },
+  };
+}
+
+const visible = blocks.flatMap((block) => {
+  if (block._visible === false) return [];
+  const module = components[`./blocks/${block._type}.astro`];
+  if (module) return [{ block, Component: module.default }];
+  if (import.meta.env.DEV) console.warn(`Falta src/components/blocks/${block._type}.astro`);
+  return [];
+});
+---
+
+<div data-cms-blocks={container} data-cms-styles class={className}>
+  {
+    visible.map(({ block, Component }) => (
+      <div data-cms-block={block._id} {...wrapperOf(block)}>
+        <Component id={block._id} data={block.data} />
+      </div>
+    ))
+  }
+</div>

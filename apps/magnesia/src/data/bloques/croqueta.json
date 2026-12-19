@@ -1,0 +1,73 @@
+{
+  "name": "Croqueta",
+  "holds": [
+    {
+      "x": 120,
+      "y": 560,
+      "shape": "jug",
+      "turn": 10,
+      "role": "start"
+    },
+    {
+      "x": 204,
+      "y": 481,
+      "shape": "jug",
+      "turn": -25
+    },
+    {
+      "x": 101,
+      "y": 402,
+      "shape": "jug",
+      "turn": -25
+    },
+    {
+      "x": 247,
+      "y": 322,
+      "shape": "jug",
+      "turn": 35
+    },
+    {
+      "x": 145,
+      "y": 243,
+      "shape": "jug",
+      "turn": 20
+    },
+    {
+      "x": 290,
+      "y": 164,
+      "shape": "jug",
+      "turn": -25
+    },
+    {
+      "x": 236,
+      "y": 70,
+      "shape": "jug",
+      "turn": 35,
+      "role": "top"
+    },
+    {
+      "x": 65,
+      "y": 640,
+      "shape": "foot",
+      "turn": 40
+    },
+    {
+      "x": 195,
+      "y": 635,
+      "shape": "foot",
+      "turn": 0
+    },
+    {
+      "x": 130,
+      "y": 478,
+      "shape": "foot",
+      "turn": 0
+    }
+  ],
+  "circuit": "amarillo",
+  "sector": "desplome",
+  "setter": "Iván",
+  "date": "2026-12-09",
+  "notes": "Cazos enormes y pies buenos. Sube mirando los pies y no te canses en la mitad.",
+  "active": true
+}

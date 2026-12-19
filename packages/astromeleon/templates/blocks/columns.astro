@@ -1,0 +1,34 @@
+---
+import Blocks from '../Blocks.astro';
+import type { ComponentProps } from 'astro/types';
+
+interface Props {
+  id: string;
+  data: {
+    columns: Array<{ content: ComponentProps<typeof Blocks>['blocks'] }>;
+    layout: 'equal' | 'first' | 'last';
+    gap: number;
+    center: boolean;
+  };
+}
+const { id, data } = Astro.props;
+const last = data.columns.length - 1;
+const template = data.columns
+  .map((_, index) =>
+    (data.layout === 'first' && index === 0) || (data.layout === 'last' && index === last)
+      ? 'minmax(0,1.7fr)'
+      : 'minmax(0,1fr)'
+  )
+  .join(' ');
+---
+
+<div
+  class:list={['grid md:grid-cols-(--columns)', data.center && 'items-center']}
+  style={{ '--columns': template, gap: `${data.gap}px` }}
+>
+  {
+    data.columns.map((column, index) => (
+      <Blocks blocks={column.content} container={`${id}:columns.${index}.content`} class="flex min-w-0 flex-col gap-5" />
+    ))
+  }
+</div>

@@ -1,0 +1,39 @@
+---
+import { withBase } from './url';
+
+interface Props {
+  id: string;
+  data: {
+    src: string;
+    alt: string;
+    caption: string;
+    ratio: 'auto' | 'wide' | 'classic' | 'square' | 'portrait';
+  };
+}
+const { data } = Astro.props;
+const RATIO = {
+  auto: '',
+  wide: 'aspect-video object-cover',
+  classic: 'aspect-4/3 object-cover',
+  square: 'aspect-square object-cover',
+  portrait: 'aspect-3/4 object-cover',
+};
+---
+
+{
+  data.src && (
+    <figure>
+      <img
+        src={withBase(data.src)}
+        alt={data.alt}
+        loading="lazy"
+        decoding="async"
+        data-cms-field="src"
+        class:list={['w-full', RATIO[data.ratio]]}
+      />
+      {data.caption && (
+        <figcaption data-cms-field="caption" class="mt-2 text-sm opacity-70">{data.caption}</figcaption>
+      )}
+    </figure>
+  )
+}

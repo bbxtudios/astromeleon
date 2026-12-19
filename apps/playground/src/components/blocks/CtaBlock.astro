@@ -1,0 +1,51 @@
+---
+
+export interface Props {
+  blockId: string;
+  data: {
+    headline: string;
+    description: string;
+    buttonLabel: string;
+    buttonUrl: string;
+    variant: 'gradient' | 'subtle';
+  };
+}
+
+const { blockId, data } = Astro.props;
+---
+
+<section data-cms-block={blockId} class="py-20">
+  <div class="mx-auto max-w-5xl px-6">
+    <div
+      class:list={[
+        'rounded-3xl border px-8 py-14 text-center sm:px-14',
+        data.variant === 'gradient'
+          ? 'border-sky-500/40 bg-gradient-to-br from-sky-500/15 via-slate-900 to-slate-900'
+          : 'border-slate-800 bg-slate-900/60',
+      ]}
+    >
+      <h2
+        data-cms-field="headline"
+        class="text-3xl font-bold tracking-tight text-white sm:text-4xl"
+      >
+        {data.headline}
+      </h2>
+      <p
+        data-cms-field="description"
+        class="mx-auto mt-4 max-w-2xl text-base text-slate-300"
+      >
+        {data.description}
+      </p>
+      <div class="mt-8">
+        <a
+          href={data.buttonUrl}
+          data-cms-field="buttonLabel"
+          style="background-color: var(--color-primary);"
+          class="inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-lg transition hover:brightness-110"
+        >
+          {data.buttonLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

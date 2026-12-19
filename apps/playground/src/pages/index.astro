@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer from '../components/blocks/BlockRenderer.astro';
+import page from '../data/cms/pages/home.json';
+
+---
+
+<BaseLayout title={page.seo?.title ?? page.title} description={page.seo?.description}>
+  <BlockRenderer pageId="home" blocks={page.blocks} />
+</BaseLayout>

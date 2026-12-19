@@ -1,0 +1,42 @@
+---
+interface Props {
+  id: string;
+  data: {
+    title: string;
+    text: string;
+    items: Array<{ name: string; when: string; price: string; text: string; full: boolean }>;
+  };
+}
+const { data } = Astro.props;
+---
+
+<section id="cursos" class="wall wall-dark text-white">
+  <div class="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-32">
+    <div class="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end">
+      <h2 data-cms-field="title" class="display text-4xl md:text-6xl">{data.title}</h2>
+      <p data-cms-field="text" class="max-w-[46ch] text-lg">{data.text}</p>
+    </div>
+    <ul class="mt-14 grid gap-5 lg:grid-cols-6">
+      {
+        data.items.map((item, index) => (
+          <li
+            class:list={[
+              'flex flex-col bg-chalk p-6 text-ink md:p-8',
+              index === 0 ? 'lg:col-span-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-16' : 'lg:col-span-3',
+            ]}
+          >
+            <h3 data-cms-field={`items.${index}.name`} class:list={['font-semibold text-balance', index === 0 ? 'text-3xl md:text-4xl' : 'text-2xl']}>{item.name}</h3>
+            <div class="mt-3 flex flex-1 flex-col lg:mt-2">
+              <p data-cms-field={`items.${index}.text`} class="max-w-[60ch]">{item.text}</p>
+              <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+                <span data-cms-field={`items.${index}.when`}>{item.when}</span>
+                <span data-cms-field={`items.${index}.price`}>{item.price}</span>
+                {item.full && <span class="text-[#a3271b]">Completo, hay lista de espera</span>}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
