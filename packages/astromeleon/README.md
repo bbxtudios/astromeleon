@@ -29,6 +29,9 @@ npx astro dev
 
 Abre `http://localhost:4321/admin`. En local no pide contraseña y guarda en disco.
 
+¿Prefieres otra dirección? Añade `--admin-path gestion`, o `--admin-path auto` para una al azar de 8
+caracteres. Está explicado en [Dirección del panel](#dirección-del-panel).
+
 `--pages` añade bloques básicos (sección, columnas, título, texto, botón, imagen, galería, preguntas,
 vídeo, cita, separador) y permite crear páginas desde el panel. En una web que ya existe, usa
 `npx astromeleon init` a secas y después `npx astromeleon scan`, que te dice qué textos conviene hacer
@@ -42,6 +45,22 @@ pedirle algo como:
 
 > Diseña la web de una clínica veterinaria con Astro y Tailwind. Prepárala para astromeleon siguiendo su
 > `llms.txt`, con un panel propio y un editor para el calendario de guardias.
+
+El agente te preguntará dónde quieres abrir el panel: en `/admin`, en otra dirección o en una al azar.
+
+## Dirección del panel
+
+Los bots prueban `/admin` en todas las webs. Puedes poner el panel en otro sitio al instalarlo o después:
+
+```bash
+npx astromeleon admin-path gestion
+npx astromeleon admin-path auto
+```
+
+`auto` genera una dirección al azar, como `/k7mxq2wd`. La API del panel cuelga de ella y las páginas
+públicas no llevan ninguna pista: ni scripts, ni enlaces, ni entradas en el sitemap. Guárdala bien y no la
+pongas en `robots.txt`, que es público. Reduce los intentos a ciegas, pero lo que protege el acceso es una
+contraseña larga y única.
 
 ## Qué se puede editar
 
@@ -133,7 +152,8 @@ entera.
 
 | Comando | Qué hace |
 | --- | --- |
-| `npx astromeleon init [--pages]` | Prepara la web |
+| `npx astromeleon init [--pages] [--admin-path <dirección>]` | Prepara la web |
+| `npx astromeleon admin-path <dirección\|auto>` | Cambia la dirección del panel |
 | `npx astromeleon add <bloque>` | Copia bloques básicos a la web |
 | `npx astromeleon scan` | Resume una web existente |
 | `npx astromeleon check` | Comprueba config y contenido |

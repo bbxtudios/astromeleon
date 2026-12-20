@@ -2,9 +2,11 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import { validateCmsConfig } from '../config.js';
+import { DEFAULT_ADMIN_PATH, resolvePaths } from '../paths.js';
 import type { CmsConfig } from '../types.js';
 import { createDevApiPlugin } from './dev-api.js';
 import { CMS_DIR, findConfigPath, loadCmsConfig } from './load-config.js';
+import { createSitemapCleaner } from './sitemap.js';
 import { CONTENT_EVENT, createLiveJsonPlugin, createVirtualModulesPlugin } from './vite-plugin.js';
 
 export interface AstromeleonIntegrationOptions {
@@ -52,14 +54,17 @@ export default function astromeleon(options: AstromeleonIntegrationOptions = {})
           injectApi === true ||
           (injectApi === 'auto' && (command !== 'build' || Boolean(astroConfig.adapter)));
 
+        const paths = resolvePaths(config, astroConfig.base);
+
         updateConfig({
+          integrations: [createSitemapCleaner(paths.adminPath)],
           vite: {
             plugins: [
               createVirtualModulesPlugin({
                 rootDir,
                 pagesDir: fileURLToPath(new URL('./pages', astroConfig.srcDir)),
                 config,
-                base: astroConfig.base,
+                paths,
               }),
               createLiveJsonPlugin(rootDir, config),
               ...(hasServer
@@ -67,7 +72,7 @@ export default function astromeleon(options: AstromeleonIntegrationOptions = {})
                     createDevApiPlugin({
                       rootDir,
                       config,
-                      apiPrefix: `${astroConfig.base.replace(/\/+$/, '')}/api/cms`,
+                      apiPrefix: paths.apiPath,
                     }),
                   ]
                 : []),
@@ -96,7 +101,7 @@ export default function astromeleon(options: AstromeleonIntegrationOptions = {})
           },
         });
 
-        const adminPath = config.adminPath ?? '/admin';
+        const adminPath = config.adminPath ?? DEFAULT_ADMIN_PATH;
         const route = (file: string) => new URL(`./server/routes/${file}`, import.meta.url);
 
         injectRoute({ pattern: adminPath, entrypoint: route('admin.astro'), prerender: true });
@@ -112,15 +117,8 @@ export default function astromeleon(options: AstromeleonIntegrationOptions = {})
           });
         }
 
-        // ~200 bytes en la web pública; solo actúa dentro del iframe del editor.
-        const bridgeUrl = `${astroConfig.base.replace(/\/+$/, '')}${adminPath}/_assets/preview-bridge.js`;
-        injectScript(
-          'page',
-          `if(window.self!==window.top&&location.search.includes('cms_preview=1')){const s=document.createElement('script');s.type='module';s.src=${JSON.stringify(bridgeUrl)};document.head.appendChild(s)}`
-        );
-
         if (command === 'dev') {
-          const panel = JSON.stringify(`${astroConfig.base.replace(/\/+$/, '')}${adminPath}`);
+          const panel = JSON.stringify(paths.adminPath);
           injectScript(
             'page',
             `import.meta.hot?.on(${JSON.stringify(CONTENT_EVENT)},()=>{if(!location.pathname.startsWith(${panel})&&!location.search.includes('cms_preview=1'))location.reload()})`
@@ -129,7 +127,7 @@ export default function astromeleon(options: AstromeleonIntegrationOptions = {})
 
         if (hasServer) {
           injectRoute({
-            pattern: '/api/cms/[...action]',
+            pattern: `${adminPath}/_api/[...action]`,
             entrypoint: route('api.js'),
             prerender: false,
           });

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ADMIN_PATH, DEFAULT_ADMIN_PATH, normalizeAdminPath } from './paths.js';
 import type {
   AdminConfig,
   BlockInstance,
@@ -219,7 +220,10 @@ export const cmsConfigZodSchema = z
     siteName: z.string().min(1),
     mediaDir: safeRepoPathSchema,
     mediaPublicPath: z.string().startsWith('/'),
-    adminPath: z.string().startsWith('/').optional(),
+    adminPath: z
+      .string()
+      .regex(ADMIN_PATH, 'Usa una dirección como "/gestion": letras, números, guiones o puntos, y no la raíz.')
+      .optional(),
     apiBaseUrl: z.string().url().optional(),
     globals: z.record(z.string(), globalSchemaZod),
     blocks: z.record(z.string(), blockSchemaZod),
@@ -779,7 +783,7 @@ export function defineCmsConfig<
     siteName: input.siteName,
     mediaDir: (input.mediaDir ?? 'public/uploads').replace(/\\/g, '/').replace(/\/+$/, ''),
     mediaPublicPath: (input.mediaPublicPath ?? '/uploads').replace(/\/+$/, '') || '/uploads',
-    adminPath: `/${(input.adminPath ?? '/admin').replace(/^\/+|\/+$/g, '')}`,
+    adminPath: normalizeAdminPath(input.adminPath ?? DEFAULT_ADMIN_PATH),
     apiBaseUrl: input.apiBaseUrl ? input.apiBaseUrl.replace(/\/+$/, '') : undefined,
     globals: merge('globals', input.globals),
     blocks: merge('blocks', input.blocks),

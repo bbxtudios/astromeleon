@@ -95,7 +95,7 @@ export function scan(root: string): string {
     '\n## Qué hacer\n',
     '1. Lleva a JSON los textos e imágenes fijos que el cliente deba poder cambiar, sin tocar el diseño.',
     '2. Decláralos en `src/cms/`: globales, páginas, bloques y colecciones.',
-    '3. Comprueba con `npx astromeleon check` y abre `/admin`.',
+    '3. Comprueba con `npx astromeleon check` y abre el panel.',
     '',
     'La guía está en `node_modules/astromeleon/llms.txt`.'
   );

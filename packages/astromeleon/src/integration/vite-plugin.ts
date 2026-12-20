@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { resolvePaths } from '../paths.js';
 import type { CmsConfig } from '../types.js';
 import { comparePageRoutes, parsePageRoute, type PageRoute } from './page-routes.js';
 
@@ -10,7 +11,7 @@ export interface VirtualModulesOptions {
   rootDir: string;
   pagesDir: string;
   config: CmsConfig;
-  base: string;
+  paths: ReturnType<typeof resolvePaths>;
 }
 
 const toPosix = (file: string) => file.replace(/\\/g, '/');
@@ -48,7 +49,9 @@ export function createVirtualModulesPlugin(options: VirtualModulesOptions) {
     runtime: () =>
       [
         `export const projectRootDir = ${JSON.stringify(toPosix(rootDir))};`,
-        `export const basePath = ${JSON.stringify(options.base.replace(/\/+$/, ''))};`,
+        ...Object.entries(options.paths).map(
+          ([name, path]) => `export const ${name} = ${JSON.stringify(path)};`
+        ),
       ].join('\n'),
 
     'page-routes': () => `export default ${JSON.stringify(collectPageRoutes(options.pagesDir))};`,

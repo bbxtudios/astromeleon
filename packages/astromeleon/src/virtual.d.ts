@@ -17,7 +17,10 @@ declare module 'virtual:astromeleon/config' {
 
 declare module 'virtual:astromeleon/runtime' {
   export const projectRootDir: string;
+  /** Las tres llevan ya la base de la web. */
   export const basePath: string;
+  export const adminPath: string;
+  export const apiPath: string;
 }
 
 declare module 'virtual:astromeleon/page-routes' {

@@ -1,6 +1,6 @@
 ## Panel de edición (astromeleon)
 
-El cliente edita esta web en `/admin`. Antes de cambiar páginas, componentes o contenido lee
+El cliente edita esta web en `__ADMIN__`. Antes de cambiar páginas, componentes o contenido lee
 `node_modules/astromeleon/llms.txt`.
 
 - El contenido vive en JSON y Markdown; nunca escribas a mano en un `.astro` un texto que el cliente deba poder cambiar.

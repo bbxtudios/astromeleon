@@ -7,7 +7,8 @@ import { parseArgs } from 'node:util';
 import { findConfigPath, loadCmsConfig } from '../integration/load-config.js';
 import { hashPassword } from '../server/auth.js';
 import { check } from './check.js';
-import { addBlocks, availableBlocks, init, type Report } from './init.js';
+import { changeAdminPath } from './admin-path.js';
+import { addBlocks, availableBlocks, init, writeAgentsNote, type Report } from './init.js';
 import { CliError } from './project.js';
 import { scan } from './scan.js';
 
@@ -15,6 +16,10 @@ const HELP = `astromeleon: panel visual para webs Astro
 
   npx astromeleon init [--pages]     Prepara la web. Con --pages añade bloques básicos
                                     y la creación de páginas desde el panel.
+       [--admin-path <dirección>]   Dónde se abre el panel: "gestion", o "auto" para una
+                                    al azar de 8 caracteres. Por defecto, /admin.
+  npx astromeleon admin-path <dirección|auto>
+                                    Cambia la dirección del panel.
   npx astromeleon add <bloque...>    Copia bloques básicos a la web (o "all").
   npx astromeleon scan               Describe una web existente: páginas, textos fijos, datos.
   npx astromeleon check              Comprueba config, contenido y plantillas.
@@ -54,6 +59,7 @@ async function main(): Promise<number> {
     options: {
       pages: { type: 'boolean', default: false },
       root: { type: 'string', default: '.' },
+      'admin-path': { type: 'string' },
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
@@ -64,10 +70,27 @@ async function main(): Promise<number> {
     return 0;
   }
   switch (command) {
-    case 'init':
-      printReport(init(values.root, { pages: values.pages }));
-      console.log('\nListo. Describe lo editable en src/cms/cms.config.ts, arranca "astro dev" y abre /admin.');
+    case 'init': {
+      const report = init(values.root, { pages: values.pages, adminPath: values['admin-path'] });
+      printReport(report);
+      console.log(
+        `\nListo. Describe lo editable en src/cms/cms.config.ts, arranca "astro dev" y abre ${report.adminPath}`
+      );
       return 0;
+    }
+    case 'admin-path': {
+      const [value] = args;
+      if (!value) throw new CliError('Indica la dirección: npx astromeleon admin-path gestion (o "auto").');
+      const { path, config, mentions } = changeAdminPath(values.root, value);
+      writeAgentsNote(values.root, path);
+      console.log(`  + ${config}\n  + AGENTS.md (apartado de astromeleon)`);
+      const pending = mentions.filter((file) => file !== 'AGENTS.md');
+      if (pending.length > 0) {
+        console.log(`\nEstos archivos nombran la dirección anterior; revísalos:\n${pending.map((file) => `  ! ${file}`).join('\n')}`);
+      }
+      console.log(`\nEl panel se abre ahora en ${path}. Guárdala: no aparece en la web.`);
+      return 0;
+    }
     case 'add':
       if (args.length === 0) {
         console.log(`Bloques disponibles: ${availableBlocks().join(', ')}, all`);

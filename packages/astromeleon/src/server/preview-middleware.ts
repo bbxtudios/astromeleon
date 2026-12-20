@@ -1,14 +1,14 @@
 import type { MiddlewareHandler } from 'astro';
 import cmsConfig from 'virtual:astromeleon/config';
 import pageRoutes from 'virtual:astromeleon/page-routes';
-import { basePath, projectRootDir } from 'virtual:astromeleon/runtime';
+import { adminPath, basePath, projectRootDir } from 'virtual:astromeleon/runtime';
 import { runWithDrafts } from '../content/live-json.js';
 import { matchPageRoute } from '../integration/page-routes.js';
 import { getSession } from './auth.js';
 import { createStorageAdapter, readRuntimeEnv } from './runtime.js';
 import { verifyCsrfRequest } from './security.js';
 
-const RENDER_PATH = `${basePath}${cmsConfig.adminPath ?? '/admin'}/_render`;
+const RENDER_PATH = `${adminPath}/_render`;
 
 interface RenderRequest {
   /** Ruta de la web que se edita, sin `base`. */

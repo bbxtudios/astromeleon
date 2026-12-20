@@ -1,7 +1,7 @@
 import { TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import type { PreviewClientMessage, PreviewMessage, PreviewState } from '../../types.js';
-import { basePath, renderPage } from '../lib/api.js';
+import { adminPath, basePath, renderPage } from '../lib/api.js';
 import { getState } from '../lib/store.js';
 import { Loading } from '../ui/primitives.js';
 
@@ -138,6 +138,21 @@ export function Canvas({
     };
   }, [draftsKey, path, ready, useFallback, send]);
 
+  /**
+   * El script del editor se añade desde aquí, no desde la web: así ninguna página pública
+   * delata que hay un panel ni dónde está.
+   */
+  const addBridge = () => {
+    const page = frame.current?.contentWindow;
+    if (!page?.location.search.includes('cms_preview=1')) return;
+    const [navigation] = page.performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (navigation?.responseStatus === 404 && !useFallback) return setUseFallback(true);
+    const script = page.document.createElement('script');
+    script.type = 'module';
+    script.src = `${adminPath}/_assets/preview-bridge.js`;
+    page.document.head.append(script);
+  };
+
   const fallbackPath =
     Object.values(getState().config.pages).find((page) => page.previewPath !== path)?.previewPath ?? '/';
   const source = `${basePath}${useFallback ? fallbackPath : path}?cms_preview=1`;
@@ -151,6 +166,7 @@ export function Canvas({
           ref={frame}
           title="Vista de la página"
           src={source}
+          onLoad={addBridge}
           style={{
             width,
             height: size.height / scale,

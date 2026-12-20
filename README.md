@@ -32,6 +32,9 @@ npx astromeleon init --pages   # existing site: npx astromeleon init
 npx astro dev                  # then open http://localhost:4321/admin
 ```
 
+The admin opens at `/admin`. Bots try that address on every site, so you can pick another one, or get a
+random eight-character one with `npx astromeleon admin-path auto`. Nothing on the public pages gives it away.
+
 It supports Astro 5, 6 and 7, and has been thoroughly tested with Astro 7.
 
 Without npm: download the `.tgz` from [Releases](https://github.com/bbxtudios/astromeleon/releases) and

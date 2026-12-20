@@ -2,7 +2,8 @@
 
 > Panel visual estilo WordPress para cualquier web Astro (5, 6 o 7). Sin base de datos: el contenido
 > vive en JSON y Markdown dentro del repositorio. Esta guía es para agentes de IA que construyen o
-> adaptan la web de un cliente; el cliente la edita después en `/admin`.
+> adaptan la web de un cliente; el cliente la edita después en su panel
+> (`/admin` u otra dirección que elija).
 
 ## Reglas
 
@@ -20,12 +21,40 @@ Documentación para personas: https://docs.bbxtudios.com/astromeleon/
 
 ```
 npm install astromeleon          o pnpm add / yarn add, según el proyecto
-npx astromeleon init [--pages]   después de instalarlo, no antes
+npx astromeleon init [--pages] [--admin-path <dirección|auto>]   después de instalarlo, no antes
 ```
 
 Requiere un proyecto Astro 5, 6 o 7 (probado a fondo con Astro 7). Los bloques básicos necesitan
 Tailwind (`npx astro add tailwind`); el panel no. Esta guía queda en `node_modules/astromeleon/llms.txt`
 y corresponde a la versión instalada.
+
+## Dirección del panel: pregúntala antes de `init`
+
+No la decidas por tu cuenta. Pregunta a la persona con la que trabajas, con estas tres opciones:
+
+> ¿Dónde quieres que se abra el panel?
+> 1. En `/admin`: fácil de recordar, pero es lo primero que prueban los bots.
+> 2. En otra dirección que elijas, por ejemplo `/gestion`.
+> 3. En una generada al azar de 8 caracteres, por ejemplo `/k7mxq2wd`.
+
+```
+npx astromeleon init                          /admin
+npx astromeleon init --admin-path gestion     la que elija (sin barra inicial: Git Bash la cambia)
+npx astromeleon init --admin-path auto        una al azar
+npx astromeleon admin-path <dirección|auto>   cambiarla en una web que ya tiene el panel
+```
+
+Si no puedes preguntar, deja `/admin` y dilo al terminar, con el comando para cambiarla. Con las otras dos:
+
+- Di la dirección completa al terminar y pide que la guarden: no hay ningún enlace que lleve a ella.
+- No la escribas en nada público: enlaces, textos, `robots.txt`, filtros del sitemap. El plugin ya la
+  quita del sitemap y marca el panel con `noindex`. `npx astromeleon check` avisa si aparece en la web.
+- En `src/cms/` no escribas la dirección a mano. Si un widget necesita un archivo propio, ponlo en otra
+  ruta, no debajo del panel.
+- Evita los bots que prueban `/admin`; no sustituye a una contraseña larga y única. Dilo si preguntan.
+
+Todo lo del panel, también su API (`<panel>/_api`), cuelga de esa dirección. Las páginas públicas no
+llevan ningún script ni referencia al panel.
 
 ## Reparto de archivos
 
@@ -52,6 +81,8 @@ en la web como en `src/cms/`.
 ```
 npx astromeleon init [--pages]   config, integración, AGENTS.md y .env.example. Con --pages, además
                                 bloques básicos, layout y creación de páginas. No pisa nada.
+npx astromeleon admin-path <dirección|auto>
+                                cambia la dirección del panel y avisa de lo que nombra la anterior
 npx astromeleon add <bloque...>  copia bloques básicos: section columns heading text button image
                                 gallery accordion video quote separator, o "all"
 npx astromeleon scan             resume una web existente: páginas, textos fijos, JSON, colecciones
@@ -62,7 +93,8 @@ npx astromeleon config <archivo> config completa en JSON; solo para el Worker de
 
 ## Caso A: web nueva
 
-1. Crea el proyecto Astro con Tailwind, instala `astromeleon` y ejecuta `npx astromeleon init --pages`.
+1. Crea el proyecto Astro con Tailwind, instala `astromeleon`, pregunta la dirección del panel y ejecuta
+   `npx astromeleon init --pages --admin-path <la elegida>`.
 2. Diseña la web. Cada sección con personalidad propia es un bloque: `src/components/blocks/hero.astro`
    más `src/cms/blocks/hero.cms.ts`. Los bloques básicos sirven para las páginas que cree el cliente;
    ajústalos a la tipografía y colores de la web, porque son archivos suyos.
@@ -74,7 +106,8 @@ npx astromeleon config <archivo> config completa en JSON; solo para el Worker de
 
 ## Caso B: web existente
 
-1. Instala `astromeleon`. `npx astromeleon scan` para localizar textos fijos y datos, y `npx astromeleon init`.
+1. Instala `astromeleon`. `npx astromeleon scan` para localizar textos fijos y datos. Pregunta la dirección
+   del panel y ejecuta `npx astromeleon init --admin-path <la elegida>`.
 2. Antes de tocar nada, compila y guarda una copia de `dist/`.
 3. Mueve a JSON solo lo que el cliente vaya a cambiar, sin cambiar el HTML resultante. Dos formas:
    - Diseño cerrado: la página conserva su maquetación y lee valores. Usa `fields` en la página:
@@ -105,7 +138,7 @@ export default defineCmsConfig({
   siteName: 'Magnesia',
   mediaDir: 'public/uploads',       // por defecto
   mediaPublicPath: '/uploads',      // por defecto
-  adminPath: '/admin',              // por defecto
+  adminPath: '/admin',              // por defecto; ver "Dirección del panel"
 
   globals: {
     settings: { label: 'Datos', icon: 'clock', path: 'src/data/settings.json', previewPath: '/',

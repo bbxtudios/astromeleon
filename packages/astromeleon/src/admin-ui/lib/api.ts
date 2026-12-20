@@ -9,7 +9,7 @@ import type {
 const root = document.getElementById('astromeleon-admin-root') as HTMLElement;
 export const basePath = root.dataset.base ?? '';
 export const adminPath = root.dataset.adminPath ?? '/admin';
-const apiBase = (root.dataset.apiBase ?? '/api/cms').replace(/\/+$/, '');
+const apiBase = (root.dataset.apiBase ?? `${adminPath}/_api`).replace(/\/+$/, '');
 const isExternal = /^https?:\/\//.test(apiBase) && new URL(apiBase).origin !== location.origin;
 const TOKEN_KEY = `astromeleon:token:${adminPath}`;
 

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import cmsConfig from 'virtual:astromeleon/config';
-import { basePath, projectRootDir } from 'virtual:astromeleon/runtime';
+import { apiPath, projectRootDir } from 'virtual:astromeleon/runtime';
 import { errorResponse, handleCmsApiRequest } from '../router.js';
 import { createStorageAdapter, readRuntimeEnv } from '../runtime.js';
 
@@ -15,7 +15,7 @@ export const ALL: APIRoute = async (context) => {
       config: cmsConfig,
       adapter,
       env,
-      apiPrefix: `${basePath}/api/cms`,
+      apiPrefix: apiPath,
     });
   } catch (err: unknown) {
     return errorResponse(err);

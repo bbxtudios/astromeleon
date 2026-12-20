@@ -2,9 +2,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, dirname, join, posix, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CMS_DIR, findConfigPath } from '../integration/load-config.js';
+import { DEFAULT_ADMIN_PATH } from '../paths.js';
+import { parseAdminPath, readAdminPath } from './admin-path.js';
 import { CliError, listFiles, openProject, read, toPosix, type Project } from './project.js';
 
-const TEMPLATES = fileURLToPath(new URL('../templates/', import.meta.url));
+// Desde `dist/` en el paquete y desde `src/cli/` en las pruebas.
+const TEMPLATES = ['../templates/', '../../templates/']
+  .map((path) => fileURLToPath(new URL(path, import.meta.url)))
+  .find((path) => existsSync(path)) as string;
 const COMPONENTS = 'src/components';
 const PAGES_DIR = 'src/data/pages';
 
@@ -168,21 +173,37 @@ CMS_GITHUB_REPO=
 CMS_GITHUB_BRANCH=main
 `;
 
-export function init(root: string, options: { pages: boolean }): Report {
+/** Escribe en AGENTS.md el apartado de astromeleon, con la dirección del panel. */
+export function writeAgentsNote(root: string, adminPath: string): void {
+  const path = join(root, 'AGENTS.md');
+  const current = existsSync(path) ? readFileSync(path, 'utf-8') : '';
+  writeFileSync(path, updateAgentsFile(current, fill(template('agents.md'), { ADMIN: adminPath })));
+}
+
+export function init(
+  root: string,
+  options: { pages: boolean; adminPath?: string }
+): Report & { adminPath: string } {
   const project = openProject(root);
   const report: Report = { created: [], kept: [], notes: [] };
 
   const existing = findConfigPath(root);
+  let adminPath = DEFAULT_ADMIN_PATH;
   if (existing) {
+    adminPath = readAdminPath(readFileSync(existing, 'utf-8'));
     report.kept.push(toPosix(relative(root, existing)));
+    if (options.adminPath) {
+      report.notes.push(`El panel sigue en ${adminPath}. Para cambiarlo: npx astromeleon admin-path <dirección|auto>`);
+    }
   } else {
+    if (options.adminPath) adminPath = parseAdminPath(root, options.adminPath);
     const dynamic = options.pages
       ? `\n  // Páginas que el cliente crea desde el panel.\n  dynamicPages: { directory: '${PAGES_DIR}' },\n`
       : '';
     writeNew(
       root,
       `${CMS_DIR}/cms.config.ts`,
-      fill(template('cms.config.ts'), { SITE: basename(resolve(root)), DYNAMIC: dynamic }),
+      fill(template('cms.config.ts'), { SITE: basename(resolve(root)), DYNAMIC: dynamic, ADMIN: adminPath }),
       report
     );
   }
@@ -206,9 +227,7 @@ export function init(root: string, options: { pages: boolean }): Report {
     report.notes.push(manual);
   }
 
-  const agentsPath = join(root, 'AGENTS.md');
-  const agents = existsSync(agentsPath) ? readFileSync(agentsPath, 'utf-8') : '';
-  writeFileSync(agentsPath, updateAgentsFile(agents, template('agents.md')));
+  writeAgentsNote(root, adminPath);
   report.created.push('AGENTS.md (apartado de astromeleon)');
 
   const envPath = join(root, '.env.example');
@@ -217,5 +236,5 @@ export function init(root: string, options: { pages: boolean }): Report {
     writeFileSync(envPath, `${env.trimEnd()}\n${ENV_EXAMPLE}`.trimStart());
     report.created.push('.env.example');
   }
-  return report;
+  return { ...report, adminPath };
 }

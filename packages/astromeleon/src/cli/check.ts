@@ -10,7 +10,9 @@ import {
 import { parseFrontmatter } from '../content/markdown.js';
 import { CMS_DIR, findConfigPath, loadCmsConfig } from '../integration/load-config.js';
 import { matchPageRoute, parsePageRoute, type PageRoute } from '../integration/page-routes.js';
+import { DEFAULT_ADMIN_PATH } from '../paths.js';
 import type { CmsConfig, FieldSchema } from '../types.js';
+import { mentionOf } from './admin-path.js';
 import { CliError, listFiles, openProject, read } from './project.js';
 
 export interface Finding {
@@ -155,6 +157,17 @@ export async function check(root: string): Promise<{ findings: Finding[]; config
     }
     if (text.includes(`${CMS_DIR.replace('src/', '')}/cms.config`)) {
       error(`${file} importa la config del panel. La web no debe depender de ${CMS_DIR}/.`);
+    }
+  }
+
+  if (config.adminPath && config.adminPath !== DEFAULT_ADMIN_PATH) {
+    const mention = mentionOf(config.adminPath);
+    const published = [
+      ...listFiles(root, 'src', /\.(astro|vue|svelte|[jt]sx|mdx?|json)$/).filter((file) => !file.startsWith(`${CMS_DIR}/`)),
+      ...listFiles(root, 'public', /\.(txt|html|xml|json|js)$|^_(headers|redirects)$/),
+    ];
+    for (const file of published.filter((name) => mention.test(read(root, name)))) {
+      warn(`${file} nombra la dirección del panel (${config.adminPath}): si sale en la web, deja de ser discreta.`);
     }
   }
 
